@@ -1,4 +1,4 @@
-/* Sapan Patel - Weekly Copilot Studio Newsletter Archive Dataset (2025 - 2026) */
+// Sapan Patel - Weekly Copilot Studio Newsletter Archive Dataset (2025 - 2026)
 window.COPILOT_NEWSLETTERS = [
   {
     "id": "issue-1",

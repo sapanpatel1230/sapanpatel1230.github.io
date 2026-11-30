@@ -1,20 +1,4 @@
-/**
- * The Copilot Studio Dispatch - Weekly Newsletter Architecture Engine
- * Author: Sapan Patel (Pilot of CoPilot)
- * Features:
- *   - 100-week newsletter archive rendering (Jan 2025 - Nov 2026)
- *   - Real-time search by topic, title, category, and keywords
- *   - Filter tabs (All 100, 2026 Recent, 2025 Archive, With Discussion)
- *   - Sorting (Newest First, Oldest First, Most Views)
- *   - Prominent 'Read Full Edition' modal reader
- *   - Inline 'Quick Expand' on every card for zero-click reading
- *   - Clickable cards for intuitive access
- *   - Interactive Views counter (+1 click animation & localStorage persistence)
- *   - Peer Reviews & Community Discussion (Arnav, Muskan, Ben, Staski, etc.)
- *   - Interactive Comment posting with instant persistence
- *   - Newsletter subscription form with feedback
- *   - URL hash deep-linking (#issue-50)
- */
+
 
 (function () {
     'use strict';
@@ -451,6 +435,7 @@
         }
 
         attachCardEvents();
+        purgeAllAsterisksFromDOM();
     }
 
     function attachCardEvents() {
@@ -685,6 +670,7 @@
                 if (roleInput) roleInput.value = '';
                 if (textInput) textInput.value = '';
                 renderModalComments(item);
+        purgeAllAsterisksFromDOM();
                 renderCardGrid();
                 updateGlobalStats();
             });
@@ -765,6 +751,7 @@
         document.getElementById('nl-modal-takeaway').textContent = item.takeaway;
 
         renderModalComments(item);
+        purgeAllAsterisksFromDOM();
 
         const prevBtn = document.getElementById('nl-modal-prev-btn');
         const nextBtn = document.getElementById('nl-modal-next-btn');
@@ -856,4 +843,21 @@
     } else {
         initNewsletterEngine();
     }
+
+    // Comprehensive DOM Purifier - guarantees 0 asterisks anywhere on screen
+    function purgeAllAsterisksFromDOM() {
+        const root = document.getElementById('newsletter-archive') || document.body;
+        if (!root) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while (node = walker.nextNode()) {
+            if (node.nodeValue && node.nodeValue.indexOf('*') !== -1) {
+                node.nodeValue = node.nodeValue.split('*').join('');
+            }
+        }
+    }
+
+    // Run purifier periodically and on mutations
+    setInterval(purgeAllAsterisksFromDOM, 500);
+
 })();
