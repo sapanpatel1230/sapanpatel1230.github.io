@@ -125,25 +125,25 @@
                         localStorage.setItem('sapan_subscribers', JSON.stringify(subs));
                     } catch (err) {}
 
-                    // 2. Transmit instant email notification to sapanpatel1230@gmail.com via FormSubmit
+                    // 2. Transmit instant email notification to sapanpatel1230@gmail.com via Web3Forms
                     try {
-                        fetch('https://formsubmit.co/ajax/sapanpatel1230@gmail.com', {
+                        fetch('https://api.web3forms.com/submit', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
                                 'Accept': 'application/json'
                             },
                             body: JSON.stringify({
-                                _subject: 'New Newsletter Subscriber: ' + email,
-                                _template: 'table',
-                                _captcha: 'false',
-                                SubscriberEmail: email,
-                                SubscriptionType: 'Weekly Copilot Studio Dispatch',
-                                Timestamp: new Date().toLocaleString('en-US', { timeZoneName: 'short' }),
-                                SourcePage: window.location.href
+                                access_key: '67c4f6ef-32d8-49fb-85f2-0f9d3243b956',
+                                subject: 'New Newsletter Subscriber: ' + email,
+                                from_name: 'The Copilot Studio Dispatch',
+                                email: email,
+                                subscription_type: 'Weekly Architecture Briefing',
+                                timestamp: new Date().toLocaleString('en-US', { timeZoneName: 'short' }),
+                                source_url: window.location.href
                             })
                         }).catch(function(err) {
-                            console.warn('[FormSubmit] Notification dispatch notice:', err);
+                            console.warn('[Web3Forms] Notification dispatch notice:', err);
                         });
                     } catch (e) {}
 
@@ -689,27 +689,27 @@
                     localStorage.setItem('sapan_nl_overrides', JSON.stringify(stored));
                 } catch (err) {}
 
-                // Notify Sapan via FormSubmit when a new comment is posted
+                // Notify Sapan via Web3Forms when a new comment is posted
                 try {
-                    fetch('https://formsubmit.co/ajax/sapanpatel1230@gmail.com', {
+                    fetch('https://api.web3forms.com/submit', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
                             'Accept': 'application/json'
                         },
                         body: JSON.stringify({
-                            _subject: 'New Peer Review on Issue #' + item.issue + ' from ' + authorName,
-                            _template: 'table',
-                            _captcha: 'false',
-                            NewsletterIssue: 'Issue #' + item.issue + ' - ' + item.title,
-                            CommenterName: authorName,
-                            CommenterDesignation: authorRole,
-                            CommentText: commentText,
-                            Timestamp: new Date().toLocaleString('en-US', { timeZoneName: 'short' }),
-                            EditionLink: window.location.origin + window.location.pathname + '#issue-' + item.issue
+                            access_key: '67c4f6ef-32d8-49fb-85f2-0f9d3243b956',
+                            subject: 'New Peer Review on Issue #' + item.issue + ' from ' + authorName,
+                            from_name: 'Copilot Studio Peer Review',
+                            newsletter_issue: 'Issue #' + item.issue + ' - ' + item.title,
+                            commenter_name: authorName,
+                            commenter_designation: authorRole,
+                            comment_text: commentText,
+                            timestamp: new Date().toLocaleString('en-US', { timeZoneName: 'short' }),
+                            edition_link: window.location.origin + window.location.pathname + '#issue-' + item.issue
                         })
                     }).catch(function(err) {
-                        console.warn('[FormSubmit] Comment notification notice:', err);
+                        console.warn('[Web3Forms] Comment notification notice:', err);
                     });
                 } catch (e) {}
 
