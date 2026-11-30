@@ -25,15 +25,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #1), we break down the production realities of **Generative Answers with Enterprise Dataverse: Bypassing Chatbot Hallucinations** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #1), we break down the production realities of Generative Answers with Enterprise Dataverse: Bypassing Chatbot Hallucinations within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, deep dive into configuring native dataverse generative answers, setting semantic search weights, and grounding copilot studio topics on multi-table schema.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #1)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -64,15 +64,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #2), we break down the production realities of **Custom Cowork Skills: Migrating from Legacy Bots to Autonomous Agent Topics** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #2), we break down the production realities of Custom Cowork Skills: Migrating from Legacy Bots to Autonomous Agent Topics within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, step-by-step architectural guide on converting legacy power virtual agents deterministic decision trees into flexible autonomous agent skills in microsoft 365.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #2)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -95,15 +95,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #3), we break down the production realities of **Handling Conversational Fallbacks & Dynamic Chaining in Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #3), we break down the production realities of Handling Conversational Fallbacks & Dynamic Chaining in Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how to design resilient fallback chains that gracefully catch unrecognized intents and route them to secondary knowledge sources or deterministic scripts.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #3)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -148,15 +148,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #4), we break down the production realities of **Power Automate Cloud Flows as Deterministic Plugin Actions** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #4), we break down the production realities of Power Automate Cloud Flows as Deterministic Plugin Actions within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, why executing business logic inside local power automate flows is vastly cheaper and faster than letting generative models handle mathematical calculations.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #4)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -201,15 +201,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #5), we break down the production realities of **Securing Copilot Studio Maker Environments with Power Platform DLP** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #5), we break down the production realities of Securing Copilot Studio Maker Environments with Power Platform DLP within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, configuring tenant-wide data loss prevention (dlp) policies to block unapproved http webhooks and prevent sensitive data extraction by maker-built agents.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #5)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -232,15 +232,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #6), we break down the production realities of **Multi-Turn Conversational Reasoning: Prompt Optimization & Context Caching** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #6), we break down the production realities of Multi-Turn Conversational Reasoning: Prompt Optimization & Context Caching within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how copilot studio manages conversation history, token windows, and context truncation across lengthy customer interaction sessions.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #6)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -263,15 +263,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #7), we break down the production realities of **Custom Connectors vs. Out-of-the-Box Microsoft Graph Plugins** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #7), we break down the production realities of Custom Connectors vs. Out-of-the-Box Microsoft Graph Plugins within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, architectural trade-offs when choosing between native graph connectors and custom openapi connectors for enterprise line-of-business integrations.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #7)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -294,15 +294,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #8), we break down the production realities of **Optimizing Azure OpenAI Token Usage in Copilot Studio Actions** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #8), we break down the production realities of Optimizing Azure OpenAI Token Usage in Copilot Studio Actions within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, a practical framework for monitoring enterprise token burn rates, setting token budgets, and preventing conversational loops in customer-facing bots.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #8)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -333,15 +333,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #9), we break down the production realities of **Introducing Model Context Protocol (MCP) in Local Agent Testing** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #9), we break down the production realities of Introducing Model Context Protocol (MCP) in Local Agent Testing within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how open-standard model context protocol (mcp) servers allow developers to connect local databases and terminal tools directly to agent reasoning engines.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #9)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -364,15 +364,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #10), we break down the production realities of **Cross-Tenant Copilot Deployments & Entra ID Application Permissions** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #10), we break down the production realities of Cross-Tenant Copilot Deployments & Entra ID Application Permissions within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, navigating multi-tenant enterprise architectures: configuring app registrations, delegated scopes, and consent policies for copilot studio agents.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #10)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -395,15 +395,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #11), we break down the production realities of **Benchmarking Latency in Multi-Prompt Studio Topics** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #11), we break down the production realities of Benchmarking Latency in Multi-Prompt Studio Topics within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, analyzing the latency impact of chained plugin calls, knowledge lookups, and multi-agent handoffs in production enterprise environments.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #11)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -426,15 +426,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #12), we break down the production realities of **Designing Resilient Agent Personas: Voice, Tone, and System Prompt Anchors** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #12), we break down the production realities of Designing Resilient Agent Personas: Voice, Tone, and System Prompt Anchors within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, creating production-grade system prompt anchors that prevent persona drift while maintaining strict corporate compliance guidelines.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #12)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -479,15 +479,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #13), we break down the production realities of **Version Control & Solutions ALM in Power Platform for Agent Developers** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #13), we break down the production realities of Version Control & Solutions ALM in Power Platform for Agent Developers within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, best practices for exporting unmanaged copilot studio solutions, versioning yaml topics in git, and deploying via automated ci/cd pipelines.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #13)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -525,15 +525,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #14), we break down the production realities of **Introducing Specialized Agent Handoffs: Router Agents in Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #14), we break down the production realities of Introducing Specialized Agent Handoffs: Router Agents in Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, architecting multi-agent networks using a centralized router agent that inspects intent and delegates execution to specialized domain skills.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #14)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -556,15 +556,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #15), we break down the production realities of **Integrating Claude 3.5 & GPT-4o Endpoints via Azure AI Foundry** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #15), we break down the production realities of Integrating Claude 3.5 & GPT-4o Endpoints via Azure AI Foundry within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, leveraging azure ai foundry model catalog to route specialized copilot studio topics to claude 3.5 sonnet for coding and gpt-4o for multimodal queries.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #15)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -587,15 +587,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #16), we break down the production realities of **Declarative Copilots vs. Autonomous Agent Architectures** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #16), we break down the production realities of Declarative Copilots vs. Autonomous Agent Architectures within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, understanding when to build simple declarative copilots with prompt templates versus full autonomous agent loops that take real-world actions.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #16)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -618,15 +618,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #17), we break down the production realities of **Structured Output Parsing: Enforcing JSON Schemas in Plugin Responses** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #17), we break down the production realities of Structured Output Parsing: Enforcing JSON Schemas in Plugin Responses within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how to force generative models in copilot studio to return strict, typed json objects for seamless downstream consumption by power automate.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #17)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -664,15 +664,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #18), we break down the production realities of **Building Front-Line IT Support Diagnostic Playbooks** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #18), we break down the production realities of Building Front-Line IT Support Diagnostic Playbooks within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, designing automated troubleshooting workflows for common enterprise it tickets: password resets, vpn re-authentication, and software licensing.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #18)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -710,15 +710,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #19), we break down the production realities of **Securing Copilot Studio Actions Against Prompt Injection & Jailbreaks** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #19), we break down the production realities of Securing Copilot Studio Actions Against Prompt Injection & Jailbreaks within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, analyzing direct and indirect prompt injection vectors in enterprise copilot topics and implementing deterministic input sanitization gates.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #19)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -741,15 +741,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #20), we break down the production realities of **Real-Time Data Ingestion with Microsoft Fabric OneLake & Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #20), we break down the production realities of Real-Time Data Ingestion with Microsoft Fabric OneLake & Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, connecting copilot studio agents directly to microsoft fabric onelake data hubs for real-time analytical queries and executive summaries.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #20)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -772,15 +772,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #21), we break down the production realities of **Adaptive Cards 2.0: Dynamic UI Components in Teams & Webchat** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #21), we break down the production realities of Adaptive Cards 2.0: Dynamic UI Components in Teams & Webchat within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, creating interactive visual payloads with input forms, approval buttons, and collapsible cards directly within copilot studio chat sessions.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #21)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -803,15 +803,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #22), we break down the production realities of **Cost Management: Allocating AI Credits Across Departments** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #22), we break down the production realities of Cost Management: Allocating AI Credits Across Departments within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, strategies for setting up chargeback models, tracking per-agent token consumption, and setting automated budget alerts in power platform admin center.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #22)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -856,15 +856,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #23), we break down the production realities of **Human-in-the-Loop Orchestration: Approval Gates in Power Automate** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #23), we break down the production realities of Human-in-the-Loop Orchestration: Approval Gates in Power Automate within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, building automated escalation triggers where agents pause execution, request manager approval in teams, and resume after authorized sign-off.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #23)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -887,15 +887,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #24), we break down the production realities of **Grounding Copilots on Unstructured PDF Contracts & SOPs** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #24), we break down the production realities of Grounding Copilots on Unstructured PDF Contracts & SOPs within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, techniques for chunking, indexing, and querying multi-page technical documentation and legal agreements without losing contextual cross-references.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #24)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -918,15 +918,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #25), we break down the production realities of **Automated Regression Testing for Copilot Studio Maker Topics** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #25), we break down the production realities of Automated Regression Testing for Copilot Studio Maker Topics within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, building automated test suites using power cat tools to validate that topic modifications do not break existing conversational intents.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #25)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -949,15 +949,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #26), we break down the production realities of **End-to-End Enterprise Case Study: 40% Reduction in Helpdesk Tickets** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #26), we break down the production realities of End-to-End Enterprise Case Study: 40% Reduction in Helpdesk Tickets within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, comprehensive architectural walkthrough of an enterprise deployment that consolidated 3 legacy ticketing portals into an autonomous copilot agent.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #26)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -988,15 +988,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #27), we break down the production realities of **Microsoft Purview Integration for Sensitive Information Types (SIT)** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #27), we break down the production realities of Microsoft Purview Integration for Sensitive Information Types (SIT) within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, integrating microsoft purview classifiers to automatically inspect, mask, or block credit cards, ssns, and confidential labels in agent chats.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #27)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1034,15 +1034,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #28), we break down the production realities of **Introducing Agent DLP Security Guard: Automated Maker Audits** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #28), we break down the production realities of Introducing Agent DLP Security Guard: Automated Maker Audits within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, the blueprint behind automated governance agents that scan maker-built topic definitions for security misconfigurations and unapproved apis.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #28)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1065,15 +1065,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #29), we break down the production realities of **Designing Custom SharePoint Copilot Skills with Real-Time File Sync** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #29), we break down the production realities of Designing Custom SharePoint Copilot Skills with Real-Time File Sync within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how custom sharepoint skills ingest disparate spreadsheets, presentations, and documents to render interactive dashboards on the fly.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #29)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1096,15 +1096,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #30), we break down the production realities of **SPFx Copilot Component Workbench: Client-Side Web Part Integration** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #30), we break down the production realities of SPFx Copilot Component Workbench: Client-Side Web Part Integration within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, using the sharepoint framework (spfx) and microsoft yeoman generator to build rich interactive widgets and custom controls for copilot agents.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #30)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1127,15 +1127,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #31), we break down the production realities of **Managing State & Persistent Memory Across Multi-Session Agent Interactions** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #31), we break down the production realities of Managing State & Persistent Memory Across Multi-Session Agent Interactions within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, architectural strategies for storing user preferences and long-term context in dataverse or azure cosmos db across recurring visits.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #31)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -1173,15 +1173,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #32), we break down the production realities of **Bypassing Third-Party RPA: Replacing Legacy Bots with Copilot Studio Workflows** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #32), we break down the production realities of Bypassing Third-Party RPA: Replacing Legacy Bots with Copilot Studio Workflows within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how modern agentic workflows are replacing brittle, expensive robotic process automation (rpa) tools with intelligent api orchestration.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #32)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1204,15 +1204,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #33), we break down the production realities of **Fine-Tuning Prompts for Zero-Shot Classification in Service Desks** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #33), we break down the production realities of Fine-Tuning Prompts for Zero-Shot Classification in Service Desks within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, techniques for crafting compact zero-shot classification prompts that route incoming support emails to the exact target department.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #33)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -1235,15 +1235,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #34), we break down the production realities of **Hybrid Orchestration: Copilot Studio + Azure Functions API Backends** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #34), we break down the production realities of Hybrid Orchestration: Copilot Studio + Azure Functions API Backends within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, connecting copilot studio to serverless python/c# azure functions for heavy computational tasks, cryptographic hashing, and external lookups.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #34)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -1288,15 +1288,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #35), we break down the production realities of **Evaluating Agent Drift: Guardrails Against Unbounded LLM Hallucinations** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #35), we break down the production realities of Evaluating Agent Drift: Guardrails Against Unbounded LLM Hallucinations within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, implementing statistical drift detection to identify when llm temperature or system prompt modifications lead to inaccurate business answers.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #35)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1319,15 +1319,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #36), we break down the production realities of **Zero-Trust Architectural Blueprint for Microsoft 365 Copilot** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #36), we break down the production realities of Zero-Trust Architectural Blueprint for Microsoft 365 Copilot within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, a 4-pillar defense framework: identity verification, least-privilege data access, content safety inspection, and encrypted transit.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #36)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1350,15 +1350,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #37), we break down the production realities of **High-Concurrency Performance Tuning for Enterprise Helpdesk Agents** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #37), we break down the production realities of High-Concurrency Performance Tuning for Enterprise Helpdesk Agents within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, optimizing copilot studio for peak loads: handling 10,000+ concurrent employee requests during corporate it migration events.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #37)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -1381,15 +1381,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #38), we break down the production realities of **Dynamic Tool Selection: When to Use MCP vs OpenAPI Plugins** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #38), we break down the production realities of Dynamic Tool Selection: When to Use MCP vs OpenAPI Plugins within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, comparing model context protocol (mcp) tool integration against standard openapi rest plugins for enterprise systems.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #38)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -1434,15 +1434,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #39), we break down the production realities of **Quarterly Retrospective: The Transition from Chatbots to Autonomous Agents** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #39), we break down the production realities of Quarterly Retrospective: The Transition from Chatbots to Autonomous Agents within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, reflecting on q3 2025: how enterprise teams evolved from basic faq chatbots into multi-agent systems with autonomous execution loops.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #39)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1487,15 +1487,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #40), we break down the production realities of **Deep Dive: Microsoft Agent 365 Centralized Observability & Entra Identities** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #40), we break down the production realities of Deep Dive: Microsoft Agent 365 Centralized Observability & Entra Identities within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, examining microsoft agent 365 preview: giving every deployed agent its own entra id identity, audit log, and conditional access profile.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #40)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1518,15 +1518,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #41), we break down the production realities of **Autonomous 24/7 Agent Loops: Triggering Workflows on Webhooks & Mailboxes** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #41), we break down the production realities of Autonomous 24/7 Agent Loops: Triggering Workflows on Webhooks & Mailboxes within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, moving beyond user-initiated chats: architecting autonomous agents that monitor shared mailboxes, triage alerts, and initiate multi-step resolutions.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #41)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1549,15 +1549,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #42), we break down the production realities of **Auditing Maker Prompts for Credential Leaks & Unapproved HTTP Endpoints** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #42), we break down the production realities of Auditing Maker Prompts for Credential Leaks & Unapproved HTTP Endpoints within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how automated governance scanners inspect topic instructions and system prompts for hardcoded api keys, passwords, and rogue urls.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #42)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1588,15 +1588,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #43), we break down the production realities of **The Prompt Propagation Firewall: Defending Against Self-Replicating AI Worms** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #43), we break down the production realities of The Prompt Propagation Firewall: Defending Against Self-Replicating AI Worms within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, research preview: architecting a real-time firewall that intercepts indirect prompt injections before they propagate across interconnected agents.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #43)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1627,15 +1627,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #44), we break down the production realities of **Multi-Agent Collaboration: Coordinating Finance, Legal, and HR Copilots** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #44), we break down the production realities of Multi-Agent Collaboration: Coordinating Finance, Legal, and HR Copilots within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, building a cross-functional agent pipeline where complex contracts are evaluated concurrently by finance, legal, and operational specialist agents.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #44)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1658,15 +1658,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #45), we break down the production realities of **Grounding on Relational Data: Azure SQL Database Natural Language Querying** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #45), we break down the production realities of Grounding on Relational Data: Azure SQL Database Natural Language Querying within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, configuring read-only sql semantic grounding so business users can query enterprise databases using natural language without writing sql.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #45)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1689,15 +1689,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #46), we break down the production realities of **Power Apps Studio Integration: Embedding Autonomous Copilots in Canvas Apps** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #46), we break down the production realities of Power Apps Studio Integration: Embedding Autonomous Copilots in Canvas Apps within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, embedding contextual copilot studio agents directly into power apps canvas applications to assist frontline workers with guided data entry.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #46)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1720,15 +1720,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #47), we break down the production realities of **Rate Limiting, Throttling & Graceful Degradation in Multi-Agent Stacks** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #47), we break down the production realities of Rate Limiting, Throttling & Graceful Degradation in Multi-Agent Stacks within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, designing exponential backoff and circuit-breaker patterns to handle azure openai tpm (tokens per minute) quota throttling during load spikes.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #47)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -1759,15 +1759,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #48), we break down the production realities of **Deploying Copilot Studio Solutions Across Dev, Test, and Production Environments** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #48), we break down the production realities of Deploying Copilot Studio Solutions Across Dev, Test, and Production Environments within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, configuring environment variables, connection references, and automated solution pipelines for enterprise-grade alm.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #48)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1790,15 +1790,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #49), we break down the production realities of **Managing AI Credit Budgets: Alerts, Caps, and Deterministic Offloading** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #49), we break down the production realities of Managing AI Credit Budgets: Alerts, Caps, and Deterministic Offloading within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how enterprise administrators can enforce credit caps per maker, setup tenant alerts, and save up to 40% in monthly token consumption.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #49)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1821,15 +1821,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #50), we break down the production realities of **Responsible AI Red Teaming: Stress-Testing Autonomous Decision Chains** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #50), we break down the production realities of Responsible AI Red Teaming: Stress-Testing Autonomous Decision Chains within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, methodologies for conducting red-team exercises against autonomous agents to identify bias, edge-case failures, and safety boundary escapes.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #50)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -1852,15 +1852,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #51), we break down the production realities of **2025 Year in Review: The 10 Most Critical Copilot Studio Architectural Shifts** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #51), we break down the production realities of 2025 Year in Review: The 10 Most Critical Copilot Studio Architectural Shifts within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, comprehensive retrospective on the evolution of microsoft copilot studio across 2025: from chatbots to autonomous, action-driven agent systems.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #51)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -1898,15 +1898,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #52), we break down the production realities of **Introducing the Microsoft Copilot Harness: The New Reasoning & Runtime Core** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #52), we break down the production realities of Introducing the Microsoft Copilot Harness: The New Reasoning & Runtime Core within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, technical deep dive into the microsoft copilot harness\u2014a ground-up rebuild of copilot studio's reasoning engine for multi-step task execution.",
         "When architecting scalable autonomous workflows in 2025, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #52)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -1951,15 +1951,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #53), we break down the production realities of **Comparing the Standard Harness vs. Copilot Harness: Architecture & Performance** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #53), we break down the production realities of Comparing the Standard Harness vs. Copilot Harness: Architecture & Performance within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, side-by-side architectural benchmarks comparing the legacy standard harness with the new copilot harness on complex enterprise workflows.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #53)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -2004,15 +2004,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #54), we break down the production realities of **Usage-Based Billing Deep Dive: Managing Copilot Credits in Power Platform** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #54), we break down the production realities of Usage-Based Billing Deep Dive: Managing Copilot Credits in Power Platform within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, understanding the new copilot credits billing model: calculating credit costs during maker testing, building actions, and published production usage.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #54)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2035,15 +2035,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #55), we break down the production realities of **Autonomous Agent Loops Without Scripted Triggers** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #55), we break down the production realities of Autonomous Agent Loops Without Scripted Triggers within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how agents built on the copilot harness dynamically decide which actions to execute based on goal-oriented planning rather than rigid triggers.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #55)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2066,15 +2066,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #56), we break down the production realities of **Integrating External MCP Servers into Copilot Studio Workflows** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #56), we break down the production realities of Integrating External MCP Servers into Copilot Studio Workflows within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, connecting open-source and proprietary model context protocol (mcp) servers to copilot studio to expand agent capabilities beyond cloud apis.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #56)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -2105,15 +2105,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #57), we break down the production realities of **Microsoft Work IQ: Contextual Semantic Intelligence Across the M365 Graph** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #57), we break down the production realities of Microsoft Work IQ: Contextual Semantic Intelligence Across the M365 Graph within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, examining work iq integration in copilot studio: grounding agent reasoning on shared organizational context, calendar events, and team threads.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #57)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2144,15 +2144,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #58), we break down the production realities of **Native Multi-Agent Orchestration Reaches General Availability** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #58), we break down the production realities of Native Multi-Agent Orchestration Reaches General Availability within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, exploring the ga release of native multi-agent coordination in copilot studio: sub-agent task distribution, handoffs, and result aggregation.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #58)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2175,15 +2175,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #59), we break down the production realities of **Computer-Using Agents: Interacting with Legacy Web Interfaces via Screen Vision** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #59), we break down the production realities of Computer-Using Agents: Interacting with Legacy Web Interfaces via Screen Vision within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, deep dive into copilot studio's breakthrough capability allowing agents to see, click, type, and navigate legacy web portals lacking apis.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #59)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2214,15 +2214,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #60), we break down the production realities of **Secure Execution of UI Agents Inside Cloud PCs & Sandboxes** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #60), we break down the production realities of Secure Execution of UI Agents Inside Cloud PCs & Sandboxes within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how to isolate computer-using vision agents inside windows 365 cloud pcs and secure sandboxes with strict network boundaries.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #60)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2245,15 +2245,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #61), we break down the production realities of **Advanced Agent Evaluation: Automated Benchmark Testing in Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #61), we break down the production realities of Advanced Agent Evaluation: Automated Benchmark Testing in Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, using built-in agent review panels and copilot agent kit evaluation tools to measure agent accuracy against golden test datasets.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #61)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2276,15 +2276,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #62), we break down the production realities of **Grounding on Microsoft Fabric Semantic Models & Real-Time Analytics** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #62), we break down the production realities of Grounding on Microsoft Fabric Semantic Models & Real-Time Analytics within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, direct grounding on power bi and fabric semantic models: enabling natural-language conversational analytics over enterprise data marts.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #62)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2307,15 +2307,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #63), we break down the production realities of **Custom System Prompt Hooks & Model Routing in the Copilot Harness** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #63), we break down the production realities of Custom System Prompt Hooks & Model Routing in the Copilot Harness within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how developers can inject pre-execution and post-execution hooks into the copilot harness runtime to enforce custom security policies.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #63)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -2353,15 +2353,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #64), we break down the production realities of **Mitigating Hallucinations in Financial Calculation Agents** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #64), we break down the production realities of Mitigating Hallucinations in Financial Calculation Agents within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, case study on building zero-error financial analysis agents: using code interpreter plugins and deterministic script verification.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #64)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -2384,15 +2384,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #65), we break down the production realities of **Unified Studio Experience: Authoring Apps, Workflows, and Agents in One Place** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #65), we break down the production realities of Unified Studio Experience: Authoring Apps, Workflows, and Agents in One Place within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, exploring the unified copilot studio canvas that combines power apps, power automate, and conversational agent creation into one interface.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #65)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2423,15 +2423,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #66), we break down the production realities of **Natural Language Solution Scaffolding with Cowork in Microsoft 365** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #66), we break down the production realities of Natural Language Solution Scaffolding with Cowork in Microsoft 365 within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how cowork skills automatically scaffold complete enterprise applications, approval flows, and support agents from single conversational briefs.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #66)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2454,15 +2454,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #67), we break down the production realities of **Agentic UI: Transforming Static Text Responses into Interactive Components** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #67), we break down the production realities of Agentic UI: Transforming Static Text Responses into Interactive Components within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, architectural patterns for dynamically rendering interactive charts, forms, and approval widgets within copilot agent responses.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #67)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2485,15 +2485,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #68), we break down the production realities of **End-to-End Incident Escalation: From Copilot Diagnosis to ServiceNow API** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #68), we break down the production realities of End-to-End Incident Escalation: From Copilot Diagnosis to ServiceNow API within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, building automated escalation pipelines that package diagnosis logs, user telemetry, and suggested resolutions directly into servicenow incidents.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #68)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -2524,15 +2524,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #69), we break down the production realities of **Declarative Guardrails: Setting Strict Policy Boundaries on Autonomous Agents** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #69), we break down the production realities of Declarative Guardrails: Setting Strict Policy Boundaries on Autonomous Agents within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how to define declarative boundary policies that limit autonomous agent execution to specific domains, endpoints, and data scopes.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #69)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2555,15 +2555,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #70), we break down the production realities of **Integrating Claude & Anthropic Models via Azure AI Foundry into Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #70), we break down the production realities of Integrating Claude & Anthropic Models via Azure AI Foundry into Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, configuring anthropic claude models inside copilot studio topics via azure ai foundry endpoints for superior code generation and long-form analysis.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #70)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -2586,15 +2586,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #71), we break down the production realities of **Building Enterprise SOP Generators with Mermaid Diagram Output** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #71), we break down the production realities of Building Enterprise SOP Generators with Mermaid Diagram Output within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, designing custom copilot skills that ingest raw technical documentation and automatically generate syntax-valid mermaid flowcharts and sops.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #71)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2625,15 +2625,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #72), we break down the production realities of **Managing Large-Context File Attachments in Live Copilot Sessions** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #72), we break down the production realities of Managing Large-Context File Attachments in Live Copilot Sessions within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how copilot studio handles multi-megabyte word, excel, and powerpoint attachments uploaded directly into active chat threads.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #72)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2656,15 +2656,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #73), we break down the production realities of **Conditional Access & Device Compliance Policies for Deployed Copilot Agents** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #73), we break down the production realities of Conditional Access & Device Compliance Policies for Deployed Copilot Agents within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, enforcing microsoft entra conditional access policies on deployed agents to restrict access based on user location, device health, and risk levels.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #73)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2687,15 +2687,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #74), we break down the production realities of **Real-Time Token Optimization: Lowering Pay-As-You-Go Credit Burn Rates** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #74), we break down the production realities of Real-Time Token Optimization: Lowering Pay-As-You-Go Credit Burn Rates within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, proven optimization techniques that cut copilot credit consumption by 20% to 40% across high-volume production deployments.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #74)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2718,15 +2718,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #75), we break down the production realities of **Self-Healing Agent Loops: Automated Retry and Fallback Logic for API Errors** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #75), we break down the production realities of Self-Healing Agent Loops: Automated Retry and Fallback Logic for API Errors within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, designing fault-tolerant agent loops that automatically detect api failures, reformat payloads, and retry against fallback endpoints.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #75)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -2764,15 +2764,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #76), we break down the production realities of **The Role of the AI Agent Architect in Modern Enterprise Digital Transformation** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #76), we break down the production realities of The Role of the AI Agent Architect in Modern Enterprise Digital Transformation within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, strategic reflections on the emerging discipline of ai agent architecting: bridging business process design with autonomous intelligence.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #76)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -2795,15 +2795,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #77), we break down the production realities of **Designing Multi-Tenant SaaS Copilots on Microsoft Cloud** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #77), we break down the production realities of Designing Multi-Tenant SaaS Copilots on Microsoft Cloud within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, architectural patterns for isolating customer data, managing tenant-specific credentials, and deploying scalable copilot agents for saas clients.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #77)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2826,15 +2826,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #78), we break down the production realities of **Agent DLP & Security Guard v2: Real-Time Maker Guidance in Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #78), we break down the production realities of Agent DLP & Security Guard v2: Real-Time Maker Guidance in Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, enhancing security guard agents with proactive real-time maker tips, identifying prompt injection risks while topics are being authored.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #78)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2872,15 +2872,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #79), we break down the production realities of **Hardening Enterprise MCP Connections Against Data Exfiltration** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #79), we break down the production realities of Hardening Enterprise MCP Connections Against Data Exfiltration within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, security protocols for vetting, isolating, and monitoring model context protocol (mcp) server endpoints in enterprise environments.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #79)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -2903,15 +2903,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #80), we break down the production realities of **Auditing Indirect Prompt Injections in Shared SharePoint Document Libraries** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #80), we break down the production realities of Auditing Indirect Prompt Injections in Shared SharePoint Document Libraries within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how malicious prompts hidden inside shared word and pdf documents can hijack copilot agents, and how to defend against them.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #80)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2934,15 +2934,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #81), we break down the production realities of **Building a Unified AI Governance Portal: Threat Simulators & Compliance Gates** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #81), we break down the production realities of Building a Unified AI Governance Portal: Threat Simulators & Compliance Gates within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, case study on building aegisai: an interactive governance portal with dynamic threat simulation for microsoft 365 copilot.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #81)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -2987,15 +2987,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #82), we break down the production realities of **Autonomous IT Helpdesk v2: Automated Identity Recovery & VPN Configuration** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #82), we break down the production realities of Autonomous IT Helpdesk v2: Automated Identity Recovery & VPN Configuration within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, upgrading the front-line it helpdesk agent with multi-factor identity verification playbooks and automated vpn certificate renewals.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #82)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3018,15 +3018,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #83), we break down the production realities of **Performance Profiling: Identifying Latency Bottlenecks in Complex Agent Graphs** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #83), we break down the production realities of Performance Profiling: Identifying Latency Bottlenecks in Complex Agent Graphs within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, using application insights and power platform telemetry to trace execution times across multi-agent handoffs and plugin calls.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #83)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -3049,15 +3049,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #84), we break down the production realities of **Managing Agent Identities in Microsoft Entra: Service Principals & Managed IDs** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #84), we break down the production realities of Managing Agent Identities in Microsoft Entra: Service Principals & Managed IDs within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, best practices for configuring entra managed identities for copilot studio agents accessing azure key vault and sql resources.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #84)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -3088,15 +3088,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #85), we break down the production realities of **Content Safety Filters: Calibrating Severity Thresholds for Enterprise Chat** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #85), we break down the production realities of Content Safety Filters: Calibrating Severity Thresholds for Enterprise Chat within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, configuring azure ai content safety filters inside copilot studio to tune blocklists and sensitivity levels for corporate compliance.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #85)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -3119,15 +3119,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #86), we break down the production realities of **Building Custom SPFx Workbench UX Applications for Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #86), we break down the production realities of Building Custom SPFx Workbench UX Applications for Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, developing modular spfx web parts and interactive copilot component workbenches using yeoman and typescript for client deployments.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #86)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3150,15 +3150,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #87), we break down the production realities of **Multi-Agent Consensus: Implementing Peer Review Verification Between Agents** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #87), we break down the production realities of Multi-Agent Consensus: Implementing Peer Review Verification Between Agents within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, architectural design pattern where a second 'critic agent' reviews and verifies the output of an 'executor agent' before presenting it to the user.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #87)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3203,15 +3203,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #88), we break down the production realities of **Grounding on Streaming Telemetry: IoT & EventHub Integrations in Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #88), we break down the production realities of Grounding on Streaming Telemetry: IoT & EventHub Integrations in Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, connecting copilot studio to azure event hubs to enable natural-language inquiries over real-time factory floor telemetry and server metrics.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #88)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Knowledge & RAG\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3234,15 +3234,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #89), we break down the production realities of **The Frontier Transformation Engineer Mindset: Leading Enterprise AI Adoption** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #89), we break down the production realities of The Frontier Transformation Engineer Mindset: Leading Enterprise AI Adoption within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, key takeaways from earning the microsoft frontier transformation engineer (titan badge): bridging deep tech with enterprise leadership.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #89)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3265,15 +3265,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #90), we break down the production realities of **Quarterly Security Briefing: Zero-Day AI Threat Vectors in Production** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #90), we break down the production realities of Quarterly Security Briefing: Zero-Day AI Threat Vectors in Production within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, analyzing the latest third-quarter ai threat landscape: memory poisoning, multi-agent lateral movement, and model evasion techniques.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #90)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -3296,15 +3296,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #91), we break down the production realities of **Milestone: IT Service Desk Assistant Selected for Official Copilot Studio Gallery** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #91), we break down the production realities of Milestone: IT Service Desk Assistant Selected for Official Copilot Studio Gallery within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, announcing the official selection and publication of sapan patel's it service desk assistant on microsoft's official copilot studio gallery.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #91)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3356,15 +3356,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #92), we break down the production realities of **Milestone: Agent DLP Security Guard Selected for Official Copilot Studio Gallery** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #92), we break down the production realities of Milestone: Agent DLP Security Guard Selected for Official Copilot Studio Gallery within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, announcing the official publication of sapan patel's agent dlp & security guard on microsoft's official copilot studio gallery.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #92)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -3416,15 +3416,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #93), we break down the production realities of **Deep Dive: Inside the Architecture of Sapan's Gallery-Selected Solutions** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #93), we break down the production realities of Deep Dive: Inside the Architecture of Sapan's Gallery-Selected Solutions within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, exhaustive breakdown of the exact component structure: 1 workflow, 1 agent, 1 mcp server, 1 tool, and 3 skills in each gallery solution.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #93)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3476,15 +3476,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #94), we break down the production realities of **What's in an Official Solution: Workflows, Agents, MCP Servers, Tools, and Skills** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #94), we break down the production realities of What's in an Official Solution: Workflows, Agents, MCP Servers, Tools, and Skills within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, deconstructing microsoft copilot studio's multi-component package specification: how agents, workflows, and mcp servers interact natively.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Model Context Protocol (MCP) Tool Spec",
       "codeSnippet": "// MCP Tool Server Definition (Issue #94)\n{\n  \"name\": \"copilot_enterprise_agent_bridge\",\n  \"description\": \"Exposes authenticated LOB data to Copilot Studio agent harness\",\n  \"inputSchema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"tenantId\": { \"type\": \"string\" },\n      \"queryScope\": { \"type\": \"string\", \"enum\": [\"Dataverse\", \"Fabric\", \"SharePoint\"] },\n      \"filterExpression\": { \"type\": \"string\" }\n    },\n    \"required\": [\"tenantId\", \"queryScope\"]\n  }\n}"
@@ -3507,15 +3507,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #95), we break down the production realities of **Community Contributions & The Future of Open-Source Copilot Studio Blueprints** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #95), we break down the production realities of Community Contributions & The Future of Open-Source Copilot Studio Blueprints within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, why contributing production-ready templates to the copilot studio gallery accelerates global enterprise ai adoption and peer learning.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #95)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3538,15 +3538,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #96), we break down the production realities of **Anthropic Claude Forward Deployed Engineer (FDE) Learnings Applied to Copilot Studio** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #96), we break down the production realities of Anthropic Claude Forward Deployed Engineer (FDE) Learnings Applied to Copilot Studio within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, how completing anthropic's intensive 10-course fde learning path enhances enterprise copilot studio and multi-model agent architectures.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #96)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -3584,15 +3584,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #97), we break down the production realities of **Enterprise Adoption Frameworks: Discover \u2192 Design \u2192 Build \u2192 Validate \u2192 Deploy \u2192 Adopt** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #97), we break down the production realities of Enterprise Adoption Frameworks: Discover \u2192 Design \u2192 Build \u2192 Validate \u2192 Deploy \u2192 Adopt within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, a proven framework for driving organizational adoption of copilot agents: overcoming user skepticism and proving measurable value.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #97)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
@@ -3630,15 +3630,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #98), we break down the production realities of **Autonomous AI Agents in Production: 2026 Milestones & 2027 Strategic Roadmap** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #98), we break down the production realities of Autonomous AI Agents in Production: 2026 Milestones & 2027 Strategic Roadmap within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, reflecting on 2 years of weekly copilot studio breakthroughs: from primitive chatbots to autonomous, vision-enabled, multi-agent enterprise copilots.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "Copilot Studio YAML Topic Definition",
       "codeSnippet": "# Copilot Harness Runtime Topic (Issue #98)\nkind: AdaptiveDialog\nbeginDialog:\n  kind: OnRecognizedIntent\n  id: main_reasoning_flow\n  actions:\n    - kind: SetVariable\n      variable: initContext\n      value: \"=User.PrincipalName & ' | SessionID: ' & System.ConversationId\"\n    - kind: SearchAndSummarizeContent\n      userInput: \"=System.Activity.Text\"\n      knowledgeSources:\n        - EnterpriseDataverseIndex\n      responseVariable: topicOutput\n    - kind: ConditionGroup\n      conditions:\n        - condition: \"=IsBlank(topicOutput.Answer)\"\n          actions:\n            - kind: BeginDialog\n              dialog: System.FallbackTopic"
@@ -3683,15 +3683,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "5 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #99), we break down the production realities of **Securing Multi-Modal Agent Ingestion: Vision, Audio, and Document Threat Models** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #99), we break down the production realities of Securing Multi-Modal Agent Ingestion: Vision, Audio, and Document Threat Models within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, threat modeling for multimodal agents: preventing steganographic prompt injection in images and audio payload manipulation.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "JSON DLP Policy Rule",
       "codeSnippet": "// Tenant-Level Copilot Agent DLP Policy (Issue #99)\n{\n  \"policyName\": \"CopilotStudio-Agent-DLP-Enforcement\",\n  \"defaultConnectorClassification\": \"Blocked\",\n  \"businessConnectors\": [\n    \"shared_dataverse\",\n    \"shared_office365\",\n    \"shared_azureai\"\n  ],\n  \"agentExecutionControls\": {\n    \"blockUnverifiedCustomConnectors\": true,\n    \"requireEntraConsent\": true,\n    \"maxTokenBudgetPerSession\": 8000\n  }\n}"
@@ -3736,15 +3736,15 @@ window.COPILOT_NEWSLETTERS = [
     "readTime": "4 min read",
     "fullArticle": {
       "overview": [
-        "In this edition of The Copilot Studio Dispatch (Issue #100), we break down the production realities of **Enterprise Copilot Architecture Deep Dive: Strategic Focus Week 100** within enterprise Microsoft Copilot Studio environments.",
+        "In this edition of The Copilot Studio Dispatch (Issue #100), we break down the production realities of Enterprise Copilot Architecture Deep Dive: Strategic Focus Week 100 within enterprise Microsoft Copilot Studio environments.",
         "Enterprise teams frequently hit friction when transitioning from prototype agents to multi-tenant production. Specifically, weekly technical analysis of enterprise agent patterns, cost optimization, and microsoft ai foundry integrations.",
         "When architecting scalable autonomous workflows in 2026, reliability is directly correlated with how strictly inputs are validated, how context windows are segmented, and how deterministic connectors offload computationally intensive business logic."
       ],
       "keyPoints": [
-        "**Decoupled Runtime Execution:** Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
-        "**Deterministic Guardrails:** Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
-        "**Telemetry & Token Governance:** Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
-        "**Auditability & Compliance:** Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
+        "Decoupled Runtime Execution: Isolating core generative reasoning from backend integration calls prevents cascading API timeouts across long-running conversational turns.",
+        "Deterministic Guardrails: Implementing strict schema validation on topic outputs guarantees downstream Power Automate flows and API webhooks receive clean payloads.",
+        "Telemetry & Token Governance: Logging token consumption, user prompt vectors, and execution latency enables precise cost tracking across departmental units.",
+        "Auditability & Compliance: Maintaining immutable execution traces within Microsoft Purview and Application Insights ensures regulatory compliance."
       ],
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #100)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"

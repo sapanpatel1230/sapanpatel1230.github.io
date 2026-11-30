@@ -31,14 +31,28 @@
         return Number(num).toLocaleString('en-US');
     }
 
+    function stripStars(str) {
+        if (!str) return '';
+        return String(str).replace(/\*/g, '');
+    }
+
     function escapeHtml(str) {
         if (!str) return '';
-        return str
+        return stripStars(str)
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#039;');
+    }
+
+    function formatKeyPoint(pt) {
+        pt = stripStars(pt).trim();
+        const colonIdx = pt.indexOf(':');
+        if (colonIdx > 0 && colonIdx < 50) {
+            return '<strong>' + escapeHtml(pt.slice(0, colonIdx + 1)) + '</strong> ' + escapeHtml(pt.slice(colonIdx + 1).trim());
+        }
+        return escapeHtml(pt);
     }
 
     function initNewsletterEngine() {
@@ -308,7 +322,7 @@
 
                             ${keyPoints.length > 0 ? `
                                 <ul class="nl-inline-keypoints">
-                                    ${keyPoints.map(pt => `<li>${pt}</li>`).join('')}
+                                    ${keyPoints.map(pt => `<li>${formatKeyPoint(pt)}</li>`).join('')}
                                 </ul>
                             ` : ''}
 
@@ -546,10 +560,12 @@
                 if (currentModalIndex < 0 || !filteredList[currentModalIndex]) return;
 
                 const nameInput = document.getElementById('nl-comment-author-input');
+                const roleInput = document.getElementById('nl-comment-role-input');
                 const textInput = document.getElementById('nl-comment-text-input');
 
-                const authorName = (nameInput && nameInput.value.trim()) || 'Enterprise Architect';
-                const commentText = (textInput && textInput.value.trim()) || '';
+                const authorName = stripStars((nameInput && nameInput.value.trim()) || 'Enterprise Architect');
+                const authorRole = stripStars((roleInput && roleInput.value.trim()) || 'Enterprise AI Specialist');
+                const commentText = stripStars((textInput && textInput.value.trim()) || '');
 
                 if (!commentText) return;
 
@@ -558,7 +574,7 @@
 
                 const newComment = {
                     author: authorName,
-                    role: 'Enterprise AI Specialist',
+                    role: authorRole,
                     avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(authorName)}`,
                     text: commentText,
                     date: 'Just now'
@@ -573,7 +589,9 @@
                     localStorage.setItem('sapan_nl_overrides', JSON.stringify(stored));
                 } catch (err) {}
 
-                textInput.value = '';
+                if (nameInput) nameInput.value = '';
+                if (roleInput) roleInput.value = '';
+                if (textInput) textInput.value = '';
                 renderModalComments(item);
                 renderCardGrid();
                 updateGlobalStats();
@@ -619,7 +637,7 @@
             keyPointsHtml = `
                 <div class="nl-modal-section-title"><i class="fa-solid fa-list-check"></i> Core Technical Blueprint &amp; Guardrails:</div>
                 <ul class="nl-modal-keypoints-list">
-                    ${article.keyPoints.map(pt => `<li>${pt}</li>`).join('')}
+                    ${article.keyPoints.map(pt => `<li>${formatKeyPoint(pt)}</li>`).join('')}
                 </ul>
             `;
         }

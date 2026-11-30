@@ -15,7 +15,7 @@
     <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="index.css?v=38.0">
+    <link rel="stylesheet" href="index.css?v=39.0">
 </head>
 <body class="blogs-page">
     <!-- Canvas for neural particle background -->
@@ -575,8 +575,20 @@
                     <div class="nl-add-comment-card">
                         <h5><i class="fa-solid fa-pen-to-square"></i> Leave a Comment or Reaction</h5>
                         <form id="nl-modal-comment-form" class="nl-comment-fields">
-                            <input type="text" id="nl-comment-author-input" class="nl-comment-author-input" placeholder="Your Name or Handle (e.g. Alex, Principal AI Architect)">
-                            <textarea id="nl-comment-text-input" class="nl-comment-text-input" placeholder="Share your architectural thoughts, questions, or implementation experience..." required></textarea>
+                            <div class="nl-comment-inputs-row">
+                                <div class="nl-comment-input-col">
+                                    <label for="nl-comment-author-input" class="nl-form-label"><i class="fa-regular fa-user"></i> Full Name</label>
+                                    <input type="text" id="nl-comment-author-input" class="nl-comment-author-input" placeholder="e.g. Alex Rivera" required>
+                                </div>
+                                <div class="nl-comment-input-col">
+                                    <label for="nl-comment-role-input" class="nl-form-label"><i class="fa-solid fa-briefcase"></i> Designation / Role</label>
+                                    <input type="text" id="nl-comment-role-input" class="nl-comment-role-input" placeholder="e.g. Lead Solutions Architect, Enterprise AI Specialist" required>
+                                </div>
+                            </div>
+                            <div class="nl-comment-textarea-col">
+                                <label for="nl-comment-text-input" class="nl-form-label"><i class="fa-regular fa-comment-dots"></i> Architectural Comment / Feedback</label>
+                                <textarea id="nl-comment-text-input" class="nl-comment-text-input" placeholder="Share your architectural thoughts, production experiences, questions, or feedback on this edition..." required></textarea>
+                            </div>
                             <button type="submit" class="btn btn-primary nl-comment-submit-btn">
                                 Post Comment <i class="fa-solid fa-paper-plane"></i>
                             </button>
@@ -599,8 +611,8 @@
     </div>
 
     <!-- Interactivity Engine -->
-    <script src="newsletters-data.js?v=2.0"></script>
-    <script src="newsletters.js?v=2.0"></script>
+    <script src="newsletters-data.js?v=3.0"></script>
+    <script src="newsletters.js?v=3.0"></script>
     <script src="main.js?v=37.0"></script>
     <script>
         // Interactive Category Filter for Blogs
