@@ -5092,3 +5092,321 @@ html, body {
         padding: 1.25rem;
     }
 }
+
+/* ==========================================================================
+   ENHANCED NEWSLETTER CONTENT & DUAL-READER STYLING
+   ========================================================================== */
+
+/* Make card clickable with hover affordance */
+.nl-card {
+    cursor: pointer;
+    position: relative;
+    user-select: text;
+}
+
+.nl-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(6, 182, 212, 0.25);
+}
+
+.nl-card-title-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    display: inline-block;
+}
+
+.nl-card:hover .nl-card-title-link {
+    color: var(--secondary);
+}
+
+.nl-card-meta-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.nl-read-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--secondary);
+}
+
+.nl-author-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* Card Action Buttons Bar */
+.nl-card-actions-bar {
+    display: flex;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+}
+
+.nl-open-content-btn {
+    flex: 1.2;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    background: linear-gradient(135deg, #06b6d4, #0284c7);
+    color: #030712;
+    border: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+.nl-open-content-btn:hover {
+    background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+    color: #000;
+}
+
+.nl-inline-toggle-btn {
+    flex: 0.9;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.nl-inline-toggle-btn:hover,
+.nl-inline-toggle-btn.active {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: var(--secondary);
+    color: var(--text-primary);
+}
+
+/* Inline Accordion Box */
+.nl-inline-accordion {
+    background: rgba(8, 14, 29, 0.9);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    animation: fadeInDown 0.25s ease;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.nl-inline-section-heading {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.nl-inline-body p {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.65rem;
+}
+
+.nl-inline-keypoints {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nl-inline-keypoints li {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    position: relative;
+    padding-left: 1.35rem;
+}
+
+.nl-inline-keypoints li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    font-size: 0.65rem;
+    color: var(--secondary);
+}
+
+.nl-inline-keypoints strong {
+    color: var(--text-primary);
+}
+
+.nl-inline-snippet-wrapper {
+    margin: 0.85rem 0;
+    background: #050a18;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.nl-snippet-header {
+    background: rgba(13, 20, 39, 0.9);
+    padding: 0.45rem 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.nl-snippet-code {
+    padding: 0.85rem;
+    margin: 0;
+    font-family: 'Consolas', 'Monaco', 'Fira Code', monospace;
+    font-size: 0.78rem;
+    color: #e2e8f0;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+.nl-inline-comments-preview {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.nl-inline-comments-preview strong {
+    color: var(--secondary);
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+.nl-inline-comment-item {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.nl-commenter-name {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Modal Article Reader Styling */
+.nl-modal-author-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+.nl-modal-author-strip strong {
+    color: var(--secondary);
+}
+
+.nl-article-paragraph {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.nl-modal-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 1.5rem 0 0.85rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nl-modal-keypoints-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.nl-modal-keypoints-list li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.nl-modal-keypoints-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    font-size: 0.85rem;
+    color: var(--secondary);
+}
+
+.nl-modal-keypoints-list strong {
+    color: var(--text-primary);
+}
+
+.nl-modal-snippet-box {
+    background: #050a18;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+}
+
+.nl-copy-snippet-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-secondary);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nl-copy-snippet-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--secondary);
+}
+
+.nl-no-comments-badge {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}

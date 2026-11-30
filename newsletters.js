@@ -1,9 +1,19 @@
 /**
  * The Copilot Studio Dispatch - Weekly Newsletter Architecture Engine
  * Author: Sapan Patel (Pilot of CoPilot)
- * Handles: 100-week newsletter archive rendering, real-time search, filters,
- *          views counter interactivity, modal reader with week-by-week navigation,
- *          community comments (Arnav, Muskan, Ben, Staski, etc.), and newsletter subscriptions.
+ * Features:
+ *   - 100-week newsletter archive rendering (Jan 2025 - Nov 2026)
+ *   - Real-time search by topic, title, category, and keywords
+ *   - Filter tabs (All 100, 2026 Recent, 2025 Archive, With Discussion)
+ *   - Sorting (Newest First, Oldest First, Most Views)
+ *   - Prominent 'Read Full Edition' modal reader
+ *   - Inline 'Quick Expand' on every card for zero-click reading
+ *   - Clickable cards for intuitive access
+ *   - Interactive Views counter (+1 click animation & localStorage persistence)
+ *   - Peer Reviews & Community Discussion (Arnav, Muskan, Ben, Staski, etc.)
+ *   - Interactive Comment posting with instant persistence
+ *   - Newsletter subscription form with feedback
+ *   - URL hash deep-linking (#issue-50)
  */
 
 (function () {
@@ -13,16 +23,14 @@
     let currentFilter = 'all'; // 'all', '2026', '2025', 'comments'
     let searchQuery = '';
     let sortOrder = 'newest'; // 'newest', 'oldest', 'views'
-    let visibleCount = 12; // Initial batch
-    let currentModalIndex = -1; // Index in currently filtered list
+    let visibleCount = 12;
+    let currentModalIndex = -1;
     let filteredList = [];
 
-    // Helper: Format number with commas
     function formatNumber(num) {
         return Number(num).toLocaleString('en-US');
     }
 
-    // Helper: Escape HTML
     function escapeHtml(str) {
         if (!str) return '';
         return str
@@ -33,26 +41,24 @@
             .replace(/'/g, '&#039;');
     }
 
-    // Init Engine
     function initNewsletterEngine() {
         if (!window.COPILOT_NEWSLETTERS || !Array.isArray(window.COPILOT_NEWSLETTERS)) {
             console.warn('[Newsletter] No COPILOT_NEWSLETTERS data found.');
             return;
         }
 
-        // Clone dataset and check localStorage for user added comments or view increments
-        const storedOverrides = localStorage.getItem('sapan_nl_overrides');
-        const overrides = storedOverrides ? JSON.parse(storedOverrides) : {};
+        // Load persisted overrides (views & new comments)
+        let overrides = {};
+        try {
+            const stored = localStorage.getItem('sapan_nl_overrides');
+            if (stored) overrides = JSON.parse(stored);
+        } catch (e) {}
 
         newsletters = window.COPILOT_NEWSLETTERS.map(item => {
             const clone = Object.assign({}, item);
             if (overrides[clone.id]) {
-                if (overrides[clone.id].views) {
-                    clone.views = overrides[clone.id].views;
-                }
-                if (overrides[clone.id].comments) {
-                    clone.comments = overrides[clone.id].comments;
-                }
+                if (overrides[clone.id].views) clone.views = overrides[clone.id].views;
+                if (overrides[clone.id].comments) clone.comments = overrides[clone.id].comments;
             }
             return clone;
         });
@@ -62,9 +68,9 @@
         setupModalEvents();
         applyFiltersAndRender();
         updateGlobalStats();
+        handleUrlHash();
     }
 
-    // Update Section Stats
     function updateGlobalStats() {
         const totalEditions = newsletters.length;
         const totalViews = newsletters.reduce((acc, curr) => acc + (curr.views || 0), 0);
@@ -80,7 +86,6 @@
         if (commentsEl) commentsEl.textContent = editionsWithComments;
     }
 
-    // Setup Subscription Form
     function setupSubscriptionForm() {
         const forms = document.querySelectorAll('.newsletter-sub-form');
         forms.forEach(form => {
@@ -91,10 +96,8 @@
                 const submitBtn = form.querySelector('button[type="submit"]');
 
                 if (!emailInput || !emailInput.value.trim()) return;
-
                 const email = emailInput.value.trim();
-                
-                // Animate button state
+
                 const origBtnText = submitBtn.innerHTML;
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Subscribing...';
@@ -104,20 +107,19 @@
                     submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Subscribed!';
                     submitBtn.classList.add('btn-success-glow');
 
-                    if (feedbackEl && feedbackEl.classList.contains('nl-sub-feedback')) {
+                    if (feedbackEl) {
                         feedbackEl.innerHTML = `
                             <div class="nl-success-banner">
                                 <i class="fa-solid fa-circle-check"></i>
                                 <div>
                                     <strong>Welcome to The Copilot Studio Dispatch!</strong>
-                                    <p>Confirmation sent to <code>${escapeHtml(email)}</code>. Expect your architectural briefings every Sunday at 08:00 UTC.</p>
+                                    <p>Confirmation dispatched to <code>${escapeHtml(email)}</code>. Weekly architectural briefings arrive every Sunday at 08:00 UTC.</p>
                                 </div>
                             </div>
                         `;
                         feedbackEl.style.display = 'block';
                     }
 
-                    // Save subscriber in localStorage
                     try {
                         const subs = JSON.parse(localStorage.getItem('sapan_subscribers') || '[]');
                         if (!subs.includes(email)) subs.push(email);
@@ -135,21 +137,18 @@
         });
     }
 
-    // Setup Filters, Search, and Sort Controls
     function setupFilterEvents() {
-        // Tab buttons (All, 2026, 2025, With Comments)
         const filterBtns = document.querySelectorAll('.nl-filter-btn');
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentFilter = btn.getAttribute('data-filter') || 'all';
-                visibleCount = 12; // Reset pagination on filter change
+                visibleCount = 12;
                 applyFiltersAndRender();
             });
         });
 
-        // Search Input
         const searchInput = document.getElementById('nl-search-input');
         if (searchInput) {
             let debounceTimer;
@@ -159,7 +158,7 @@
                     searchQuery = e.target.value.toLowerCase().trim();
                     visibleCount = 12;
                     applyFiltersAndRender();
-                }, 200);
+                }, 180);
             });
 
             const searchClear = document.getElementById('nl-search-clear');
@@ -173,7 +172,6 @@
             }
         }
 
-        // Sort Select
         const sortSelect = document.getElementById('nl-sort-select');
         if (sortSelect) {
             sortSelect.addEventListener('change', (e) => {
@@ -182,7 +180,6 @@
             });
         }
 
-        // Load More Button
         const loadMoreBtn = document.getElementById('nl-load-more-btn');
         if (loadMoreBtn) {
             loadMoreBtn.addEventListener('click', () => {
@@ -191,7 +188,6 @@
             });
         }
 
-        // View All Button
         const viewAllBtn = document.getElementById('nl-view-all-btn');
         if (viewAllBtn) {
             viewAllBtn.addEventListener('click', () => {
@@ -201,15 +197,12 @@
         }
     }
 
-    // Apply Filter Logic
     function applyFiltersAndRender() {
         filteredList = newsletters.filter(item => {
-            // Year / Comment filter
             if (currentFilter === '2026' && item.year !== 2026) return false;
             if (currentFilter === '2025' && item.year !== 2025) return false;
             if (currentFilter === 'comments' && (!item.comments || item.comments.length === 0)) return false;
 
-            // Search query filter
             if (searchQuery) {
                 const searchCorpus = (
                     item.title + ' ' +
@@ -221,14 +214,11 @@
                     (item.comments ? item.comments.map(c => c.author + ' ' + c.text).join(' ') : '')
                 ).toLowerCase();
 
-                if (!searchCorpus.includes(searchQuery)) {
-                    return false;
-                }
+                if (!searchCorpus.includes(searchQuery)) return false;
             }
             return true;
         });
 
-        // Apply Sorting
         filteredList.sort((a, b) => {
             if (sortOrder === 'newest') return b.issue - a.issue;
             if (sortOrder === 'oldest') return a.issue - b.issue;
@@ -236,7 +226,6 @@
             return 0;
         });
 
-        // Update result counts
         const resultCountEl = document.getElementById('nl-results-count');
         if (resultCountEl) {
             resultCountEl.textContent = `Showing ${Math.min(visibleCount, filteredList.length)} of ${filteredList.length} editions`;
@@ -245,7 +234,6 @@
         renderCardGrid();
     }
 
-    // Render Cards
     function renderCardGrid() {
         const grid = document.getElementById('nl-card-grid');
         const emptyState = document.getElementById('nl-empty-state');
@@ -269,9 +257,13 @@
             const commentCount = item.comments ? item.comments.length : 0;
             const hasComments = commentCount > 0;
             const topCommentAuthor = hasComments ? item.comments[0].author : '';
+            const article = item.fullArticle || {};
+            const keyPoints = article.keyPoints || [];
+            const codeSnippet = article.codeSnippet || '';
 
             return `
-                <article class="nl-card" data-issue="${item.issue}" data-id="${item.id}">
+                <article class="nl-card" data-issue="${item.issue}" data-id="${item.id}" data-index="${idx}">
+                    <!-- Card Top Header -->
                     <div class="nl-card-header">
                         <div class="nl-issue-pill">
                             <i class="fa-solid fa-newspaper"></i> Issue #${item.issue}
@@ -281,45 +273,101 @@
                         <span class="nl-category-tag">${escapeHtml(item.category)}</span>
                     </div>
 
+                    <!-- Title (Clickable) -->
                     <h3 class="nl-card-title">
-                        <a href="javascript:void(0)" class="nl-open-link" data-index="${idx}">
+                        <a href="javascript:void(0)" class="nl-card-title-link" data-index="${idx}" title="Open Full Newsletter Edition">
                             ${escapeHtml(item.title)}
                         </a>
                     </h3>
+
+                    <!-- Summary & Read Time -->
+                    <div class="nl-card-meta-bar">
+                        <span class="nl-read-time"><i class="fa-regular fa-clock"></i> ${escapeHtml(item.readTime || '4 min read')}</span>
+                        <span class="nl-author-pill"><i class="fa-solid fa-user-astronaut"></i> Sapan Patel</span>
+                    </div>
 
                     <p class="nl-card-summary">
                         ${escapeHtml(item.summary)}
                     </p>
 
+                    <!-- Key Takeaway Teaser Box -->
                     <div class="nl-takeaway-box">
-                        <span class="nl-takeaway-label"><i class="fa-solid fa-lightbulb"></i> Key Takeaway:</span>
+                        <span class="nl-takeaway-label"><i class="fa-solid fa-lightbulb"></i> Architectural Takeaway:</span>
                         <p class="nl-takeaway-text">${escapeHtml(item.takeaway)}</p>
                     </div>
 
+                    <!-- Inline Expandable Content Box (Direct on Card) -->
+                    <div id="nl-expand-box-${item.id}" class="nl-inline-accordion" style="display: none;">
+                        <div class="nl-inline-inner">
+                            <div class="nl-inline-section-heading">
+                                <i class="fa-solid fa-layer-group"></i> Architecture Blueprint &amp; Implementation Details
+                            </div>
+                            <div class="nl-inline-body">
+                                ${(article.overview || []).map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+                            </div>
+
+                            ${keyPoints.length > 0 ? `
+                                <ul class="nl-inline-keypoints">
+                                    ${keyPoints.map(pt => `<li>${pt}</li>`).join('')}
+                                </ul>
+                            ` : ''}
+
+                            ${codeSnippet ? `
+                                <div class="nl-inline-snippet-wrapper">
+                                    <div class="nl-snippet-header">
+                                        <span><i class="fa-solid fa-code"></i> ${escapeHtml(article.snippetType || 'Configuration Blueprint')}</span>
+                                    </div>
+                                    <pre class="nl-snippet-code"><code>${escapeHtml(codeSnippet)}</code></pre>
+                                </div>
+                            ` : ''}
+
+                            ${hasComments ? `
+                                <div class="nl-inline-comments-preview">
+                                    <strong><i class="fa-regular fa-comments"></i> Community Review (${commentCount}):</strong>
+                                    <div class="nl-inline-comment-item">
+                                        <span class="nl-commenter-name">${escapeHtml(topCommentAuthor)} (${escapeHtml(item.comments[0].role || 'Specialist')}):</span>
+                                        <em>"${escapeHtml(item.comments[0].text)}"</em>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Card Action Buttons -->
+                    <div class="nl-card-actions-bar">
+                        <!-- Primary 'Open Full Edition' Button -->
+                        <button type="button" class="btn btn-primary nl-open-content-btn" data-index="${idx}" title="Open Full Newsletter Reader">
+                            <i class="fa-solid fa-book-open"></i> Read Full Edition
+                        </button>
+
+                        <!-- Secondary 'Quick View' Inline Toggle -->
+                        <button type="button" class="btn btn-secondary nl-inline-toggle-btn" data-id="${item.id}" title="Toggle Inline Preview">
+                            <i class="fa-solid fa-chevron-down"></i> Quick View
+                        </button>
+                    </div>
+
+                    <!-- Card Footer: Views Button & Discussion -->
                     <div class="nl-card-footer">
-                        <!-- Views Interactive Button -->
-                        <button class="nl-views-btn" data-id="${item.id}" title="Click to increment reader view count">
+                        <!-- Interactive Views Button -->
+                        <button type="button" class="nl-views-btn" data-id="${item.id}" title="Click to increment reader view count">
                             <i class="fa-regular fa-eye"></i>
                             <span class="nl-views-num">${formatNumber(item.views)}</span> views
                         </button>
 
                         <div class="nl-footer-actions">
                             ${hasComments ? `
-                                <button class="nl-comments-badge-btn nl-open-link" data-index="${idx}" title="Discussion with ${escapeHtml(topCommentAuthor)} and others">
-                                    <i class="fa-regular fa-comment-dots"></i> ${commentCount}
+                                <button type="button" class="nl-comments-badge-btn" data-index="${idx}" title="View Discussion with ${escapeHtml(topCommentAuthor)} and others">
+                                    <i class="fa-regular fa-comment-dots"></i> ${commentCount} Discussion
                                 </button>
-                            ` : ''}
-
-                            <button class="nl-read-btn nl-open-link" data-index="${idx}">
-                                Read <i class="fa-solid fa-arrow-right"></i>
-                            </button>
+                            ` : `
+                                <span class="nl-no-comments-badge"><i class="fa-regular fa-comment"></i> Be 1st to Review</span>
+                            `}
                         </div>
                     </div>
                 </article>
             `;
         }).join('');
 
-        // Update pagination visibility
         if (loadMoreContainer) {
             if (visibleCount >= filteredList.length) {
                 loadMoreContainer.style.display = 'none';
@@ -332,28 +380,68 @@
             }
         }
 
-        // Attach Card Click Events
         attachCardEvents();
     }
 
-    // Attach card event listeners
     function attachCardEvents() {
-        // Open modal links
-        const openLinks = document.querySelectorAll('.nl-open-link');
-        openLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
+        // 1. Primary Open Edition Buttons & Title Links
+        const openButtons = document.querySelectorAll('.nl-open-content-btn, .nl-card-title-link, .nl-comments-badge-btn');
+        openButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
                 e.preventDefault();
-                const index = parseInt(link.getAttribute('data-index'), 10);
+                e.stopPropagation();
+                const index = parseInt(btn.getAttribute('data-index'), 10);
                 if (!isNaN(index) && filteredList[index]) {
                     openModal(index);
                 }
             });
         });
 
-        // Views buttons
+        // 2. Whole Card Click (except views button or inline toggle)
+        const cards = document.querySelectorAll('.nl-card');
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // If user clicked views button or toggle, do not open modal
+                if (e.target.closest('.nl-views-btn') || e.target.closest('.nl-inline-toggle-btn') || e.target.closest('.nl-inline-accordion')) {
+                    return;
+                }
+                const index = parseInt(card.getAttribute('data-index'), 10);
+                if (!isNaN(index) && filteredList[index]) {
+                    openModal(index);
+                }
+            });
+        });
+
+        // 3. Inline Quick View Toggle
+        const toggleButtons = document.querySelectorAll('.nl-inline-toggle-btn');
+        toggleButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const id = btn.getAttribute('data-id');
+                const box = document.getElementById('nl-expand-box-' + id);
+                if (!box) return;
+
+                const isExpanded = box.style.display !== 'none';
+                if (isExpanded) {
+                    box.style.display = 'none';
+                    btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Quick View';
+                    btn.classList.remove('active');
+                } else {
+                    box.style.display = 'block';
+                    btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Collapse';
+                    btn.classList.add('active');
+                    // Increment view on expand
+                    incrementViews(id, null);
+                }
+            });
+        });
+
+        // 4. Interactive Views Buttons
         const viewsBtns = document.querySelectorAll('.nl-views-btn');
         viewsBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
+                e.preventDefault();
                 e.stopPropagation();
                 const issueId = btn.getAttribute('data-id');
                 incrementViews(issueId, btn);
@@ -361,14 +449,12 @@
         });
     }
 
-    // Increment Views Interactive Logic
     function incrementViews(issueId, targetBtn) {
         const item = newsletters.find(n => n.id === issueId);
         if (!item) return;
 
         item.views = (item.views || 0) + 1;
 
-        // Persist override in localStorage
         try {
             const stored = JSON.parse(localStorage.getItem('sapan_nl_overrides') || '{}');
             if (!stored[issueId]) stored[issueId] = {};
@@ -376,22 +462,17 @@
             localStorage.setItem('sapan_nl_overrides', JSON.stringify(stored));
         } catch (e) {}
 
-        // Visual feedback animation
         if (targetBtn) {
             const numSpan = targetBtn.querySelector('.nl-views-num');
             if (numSpan) numSpan.textContent = formatNumber(item.views);
-            
             targetBtn.classList.add('pulse-pop');
             setTimeout(() => targetBtn.classList.remove('pulse-pop'), 400);
-
-            // Floating +1 particle
             createFloatBadge(targetBtn, '+1');
         }
 
         updateGlobalStats();
     }
 
-    // Float badge helper
     function createFloatBadge(target, text) {
         const rect = target.getBoundingClientRect();
         const badge = document.createElement('span');
@@ -406,20 +487,15 @@
         }, 800);
     }
 
-    // Setup Modal Events
     function setupModalEvents() {
         const modal = document.getElementById('nl-reader-modal');
         if (!modal) return;
 
         const closeBtn = document.getElementById('nl-modal-close-btn');
-        if (closeBtn) {
-            closeBtn.addEventListener('click', closeModal);
-        }
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
         modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeModal();
-            }
+            if (e.target === modal) closeModal();
         });
 
         document.addEventListener('keydown', (e) => {
@@ -429,18 +505,12 @@
             if (e.key === 'ArrowRight') navigateModal(1);
         });
 
-        // Prev / Next Week navigation buttons
         const prevBtn = document.getElementById('nl-modal-prev-btn');
-        if (prevBtn) {
-            prevBtn.addEventListener('click', () => navigateModal(-1));
-        }
+        if (prevBtn) prevBtn.addEventListener('click', () => navigateModal(-1));
 
         const nextBtn = document.getElementById('nl-modal-next-btn');
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => navigateModal(1));
-        }
+        if (nextBtn) nextBtn.addEventListener('click', () => navigateModal(1));
 
-        // Share button in modal
         const shareBtn = document.getElementById('nl-modal-share-btn');
         if (shareBtn) {
             shareBtn.addEventListener('click', () => {
@@ -459,7 +529,6 @@
             });
         }
 
-        // Modal Views Button
         const modalViewsBtn = document.getElementById('nl-modal-views-btn');
         if (modalViewsBtn) {
             modalViewsBtn.addEventListener('click', () => {
@@ -470,7 +539,6 @@
             });
         }
 
-        // New Comment Form in Modal
         const commentForm = document.getElementById('nl-modal-comment-form');
         if (commentForm) {
             commentForm.addEventListener('submit', function (e) {
@@ -498,7 +566,6 @@
 
                 item.comments.push(newComment);
 
-                // Save to localStorage
                 try {
                     const stored = JSON.parse(localStorage.getItem('sapan_nl_overrides') || '{}');
                     if (!stored[item.id]) stored[item.id] = {};
@@ -506,20 +573,14 @@
                     localStorage.setItem('sapan_nl_overrides', JSON.stringify(stored));
                 } catch (err) {}
 
-                // Clear input
                 textInput.value = '';
-
-                // Re-render modal comments
                 renderModalComments(item);
-
-                // Refresh card grid badges
                 renderCardGrid();
                 updateGlobalStats();
             });
         }
     }
 
-    // Navigate Prev / Next Week in Modal
     function navigateModal(direction) {
         const newIndex = currentModalIndex + direction;
         if (newIndex >= 0 && newIndex < filteredList.length) {
@@ -527,7 +588,6 @@
         }
     }
 
-    // Open Reader Modal
     function openModal(index) {
         currentModalIndex = index;
         const item = filteredList[index];
@@ -536,10 +596,9 @@
         const modal = document.getElementById('nl-reader-modal');
         if (!modal) return;
 
-        // Auto increment view on read
         incrementViews(item.id, null);
 
-        // Populate header details
+        // Header info
         document.getElementById('nl-modal-issue-badge').textContent = `Issue #${item.issue} • ${item.weekLabel}`;
         document.getElementById('nl-modal-date').textContent = item.dateFormatted;
         document.getElementById('nl-modal-category').textContent = item.category;
@@ -547,39 +606,80 @@
         const viewsNumEl = document.getElementById('nl-modal-views-num');
         if (viewsNumEl) viewsNumEl.textContent = formatNumber(item.views);
 
-        // Populate article content
+        // Title & Meta
         document.getElementById('nl-modal-title').textContent = item.title;
-        document.getElementById('nl-modal-summary').innerHTML = escapeHtml(item.summary).replace(/\n/g, '<br>');
+
+        // Populate Rich Article Content
+        const summaryBox = document.getElementById('nl-modal-summary');
+        const article = item.fullArticle || {};
+        const overviewHtml = (article.overview || [item.summary]).map(p => `<p class="nl-article-paragraph">${escapeHtml(p)}</p>`).join('');
+        
+        let keyPointsHtml = '';
+        if (article.keyPoints && article.keyPoints.length > 0) {
+            keyPointsHtml = `
+                <div class="nl-modal-section-title"><i class="fa-solid fa-list-check"></i> Core Technical Blueprint &amp; Guardrails:</div>
+                <ul class="nl-modal-keypoints-list">
+                    ${article.keyPoints.map(pt => `<li>${pt}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        let snippetHtml = '';
+        if (article.codeSnippet) {
+            snippetHtml = `
+                <div class="nl-modal-snippet-box">
+                    <div class="nl-snippet-header">
+                        <span><i class="fa-solid fa-code"></i> ${escapeHtml(article.snippetType || 'Architecture Blueprint')}</span>
+                        <button type="button" class="nl-copy-snippet-btn" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.innerText); this.innerHTML='<i class=\'fa-solid fa-check\'></i> Copied!'; setTimeout(() => this.innerHTML='<i class=\'fa-regular fa-copy\'></i> Copy', 2000);">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="nl-snippet-code"><code>${escapeHtml(article.codeSnippet)}</code></pre>
+                </div>
+            `;
+        }
+
+        summaryBox.innerHTML = `
+            <div class="nl-modal-author-strip">
+                <span><i class="fa-solid fa-user-astronaut"></i> Written by <strong>Sapan Patel</strong> (Pilot of CoPilot)</span>
+                <span>•</span>
+                <span><i class="fa-regular fa-clock"></i> ${escapeHtml(item.readTime || '4 min read')}</span>
+                <span>•</span>
+                <span><i class="fa-solid fa-calendar-day"></i> Published ${escapeHtml(item.dateFormatted)}</span>
+            </div>
+            ${overviewHtml}
+            ${keyPointsHtml}
+            ${snippetHtml}
+        `;
+
         document.getElementById('nl-modal-takeaway').textContent = item.takeaway;
 
-        // Render Comments Thread
         renderModalComments(item);
 
-        // Prev / Next button states
         const prevBtn = document.getElementById('nl-modal-prev-btn');
         const nextBtn = document.getElementById('nl-modal-next-btn');
 
         if (prevBtn) {
             prevBtn.disabled = index <= 0;
             prevBtn.classList.toggle('disabled', index <= 0);
-            if (index > 0) {
-                prevBtn.title = `Read Week ${filteredList[index - 1].issue}`;
-            }
+            if (index > 0) prevBtn.title = `Read Week ${filteredList[index - 1].issue}`;
         }
 
         if (nextBtn) {
             nextBtn.disabled = index >= filteredList.length - 1;
             nextBtn.classList.toggle('disabled', index >= filteredList.length - 1);
-            if (index < filteredList.length - 1) {
-                nextBtn.title = `Read Week ${filteredList[index + 1].issue}`;
-            }
+            if (index < filteredList.length - 1) nextBtn.title = `Read Week ${filteredList[index + 1].issue}`;
         }
 
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
+
+        // Update URL hash without jumping
+        if (history.replaceState) {
+            history.replaceState(null, null, '#issue-' + item.issue);
+        }
     }
 
-    // Render Comments in Modal
     function renderModalComments(item) {
         const commentsList = document.getElementById('nl-modal-comments-list');
         const commentsCountHeading = document.getElementById('nl-modal-comments-count');
@@ -588,7 +688,7 @@
 
         const count = item.comments ? item.comments.length : 0;
         if (commentsCountHeading) {
-            commentsCountHeading.textContent = `Discussion & Peer Reviews (${count})`;
+            commentsCountHeading.innerHTML = `<i class="fa-regular fa-comments"></i> Discussion &amp; Peer Reviews (${count})`;
         }
 
         if (count === 0) {
@@ -620,7 +720,6 @@
         `).join('');
     }
 
-    // Close Modal
     function closeModal() {
         const modal = document.getElementById('nl-reader-modal');
         if (!modal) return;
@@ -629,11 +728,22 @@
         currentModalIndex = -1;
     }
 
-    // Expose init to DOM ready
+    function handleUrlHash() {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith('#issue-')) {
+            const issueNum = parseInt(hash.replace('#issue-', ''), 10);
+            if (!isNaN(issueNum)) {
+                const targetIdx = filteredList.findIndex(n => n.issue === issueNum);
+                if (targetIdx >= 0) {
+                    setTimeout(() => openModal(targetIdx), 300);
+                }
+            }
+        }
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initNewsletterEngine);
     } else {
         initNewsletterEngine();
     }
-
 })();
