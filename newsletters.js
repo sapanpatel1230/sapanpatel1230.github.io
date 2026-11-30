@@ -310,40 +310,96 @@
                         <p class="nl-takeaway-text">${escapeHtml(item.takeaway)}</p>
                     </div>
 
-                    <!-- Inline Expandable Content Box (Direct on Card) -->
-                    <div id="nl-expand-box-${item.id}" class="nl-inline-accordion" style="display: none;">
-                        <div class="nl-inline-inner">
-                            <div class="nl-inline-section-heading">
-                                <i class="fa-solid fa-layer-group"></i> Architecture Blueprint &amp; Implementation Details
+                    <!-- Inline 3-Column Parallel View (Direct on Card) -->
+                    <div id="nl-expand-box-${item.id}" class="nl-inline-accordion nl-parallel-view-box" style="display: none;">
+                        <div class="nl-parallel-header-banner">
+                            <div class="nl-parallel-badge-tag">
+                                <span class="nl-parallel-pulse-pill"><span class="pulse-dot"></span> 3-Column Parallel Architectural View</span>
+                                <span class="nl-parallel-issue-title">Issue #${item.issue}: ${escapeHtml(item.title)}</span>
                             </div>
-                            <div class="nl-inline-body">
-                                ${(article.overview || []).map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+                            <div class="nl-parallel-actions">
+                                <button type="button" class="nl-parallel-action-btn nl-open-content-btn" data-index="${idx}" title="Open Full Screen Reader">
+                                    <i class="fa-solid fa-expand"></i> Full Screen
+                                </button>
+                                <button type="button" class="nl-parallel-action-btn nl-parallel-close-trigger" data-id="${item.id}" title="Close Parallel View">
+                                    <i class="fa-solid fa-xmark"></i> Close
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3 PARALLEL VIEWS GRID -->
+                        <div class="nl-parallel-3col-grid">
+                            <!-- Parallel View 1: Architecture Overview -->
+                            <div class="nl-parallel-col nl-col-1-overview">
+                                <div class="nl-parallel-col-header">
+                                    <i class="fa-solid fa-compass-drafting"></i>
+                                    <span>1. Architecture Overview</span>
+                                </div>
+                                <div class="nl-parallel-col-body">
+                                    ${(article.overview || [item.summary]).map(p => `<p class="nl-parallel-text">${escapeHtml(p)}</p>`).join('')}
+                                </div>
                             </div>
 
-                            ${keyPoints.length > 0 ? `
-                                <ul class="nl-inline-keypoints">
-                                    ${keyPoints.map(pt => `<li>${formatKeyPoint(pt)}</li>`).join('')}
-                                </ul>
-                            ` : ''}
-
-                            ${codeSnippet ? `
-                                <div class="nl-inline-snippet-wrapper">
-                                    <div class="nl-snippet-header">
-                                        <span><i class="fa-solid fa-code"></i> ${escapeHtml(article.snippetType || 'Configuration Blueprint')}</span>
-                                    </div>
-                                    <pre class="nl-snippet-code"><code>${escapeHtml(codeSnippet)}</code></pre>
+                            <!-- Parallel View 2: Technical Blueprint & Guardrails -->
+                            <div class="nl-parallel-col nl-col-2-blueprint">
+                                <div class="nl-parallel-col-header">
+                                    <i class="fa-solid fa-list-check"></i>
+                                    <span>2. Technical Blueprint &amp; Guardrails</span>
                                 </div>
-                            ` : ''}
-
-                            ${hasComments ? `
-                                <div class="nl-inline-comments-preview">
-                                    <strong><i class="fa-regular fa-comments"></i> Community Review (${commentCount}):</strong>
-                                    <div class="nl-inline-comment-item">
-                                        <span class="nl-commenter-name">${escapeHtml(topCommentAuthor)} (${escapeHtml(item.comments[0].role || 'Specialist')}):</span>
-                                        <em>"${escapeHtml(item.comments[0].text)}"</em>
+                                <div class="nl-parallel-col-body">
+                                    ${keyPoints.length > 0 ? `
+                                        <ul class="nl-inline-keypoints">
+                                            ${keyPoints.map(pt => `<li>${formatKeyPoint(pt)}</li>`).join('')}
+                                        </ul>
+                                    ` : '<p class="nl-parallel-text">Standard enterprise operational guardrails apply.</p>'}
+                                    
+                                    <div class="nl-parallel-takeaway-card">
+                                        <span class="nl-takeaway-label"><i class="fa-solid fa-lightbulb"></i> Architectural Takeaway:</span>
+                                        <p class="nl-takeaway-text">${escapeHtml(item.takeaway)}</p>
                                     </div>
                                 </div>
-                            ` : ''}
+                            </div>
+
+                            <!-- Parallel View 3: Production Spec & Peer Discussion -->
+                            <div class="nl-parallel-col nl-col-3-spec">
+                                <div class="nl-parallel-col-header">
+                                    <i class="fa-solid fa-code"></i>
+                                    <span>3. Production Spec &amp; Discussion</span>
+                                </div>
+                                <div class="nl-parallel-col-body">
+                                    ${codeSnippet ? `
+                                        <div class="nl-inline-snippet-wrapper">
+                                            <div class="nl-snippet-header">
+                                                <span><i class="fa-solid fa-terminal"></i> ${escapeHtml(article.snippetType || 'Configuration Blueprint')}</span>
+                                                <button type="button" class="nl-copy-snippet-btn" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.innerText); this.innerHTML='<i class=\'fa-solid fa-check\'></i> Copied!'; setTimeout(() => this.innerHTML='<i class=\'fa-regular fa-copy\'></i> Copy', 2000);">
+                                                    <i class="fa-regular fa-copy"></i> Copy
+                                                </button>
+                                            </div>
+                                            <pre class="nl-snippet-code"><code>${escapeHtml(codeSnippet)}</code></pre>
+                                        </div>
+                                    ` : ''}
+
+                                    ${hasComments ? `
+                                        <div class="nl-inline-comments-preview">
+                                            <div class="nl-comments-header-mini">
+                                                <i class="fa-regular fa-comments"></i> Peer Review (${commentCount}):
+                                            </div>
+                                            <div class="nl-inline-comment-item">
+                                                <div class="nl-comment-mini-author">
+                                                    <strong>${escapeHtml(topCommentAuthor)}</strong>
+                                                    <span class="nl-comment-role-mini">${escapeHtml(item.comments[0].role || 'Specialist')}</span>
+                                                </div>
+                                                <p class="nl-comment-mini-text">"${escapeHtml(item.comments[0].text)}"</p>
+                                            </div>
+                                        </div>
+                                    ` : `
+                                        <div class="nl-inline-no-comments">
+                                            <i class="fa-regular fa-comment-dots"></i>
+                                            <span>No peer reviews yet. Click 'Read Full Edition' to share feedback!</span>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -354,9 +410,9 @@
                             <i class="fa-solid fa-book-open"></i> Read Full Edition
                         </button>
 
-                        <!-- Secondary 'Quick View' Inline Toggle -->
-                        <button type="button" class="btn btn-secondary nl-inline-toggle-btn" data-id="${item.id}" title="Toggle Inline Preview">
-                            <i class="fa-solid fa-chevron-down"></i> Quick View
+                        <!-- Secondary 'Quick View' 3-Parallel Toggle -->
+                        <button type="button" class="btn btn-secondary nl-inline-toggle-btn" data-id="${item.id}" title="Open All 3 Parallel Views (Overview, Blueprint, Code)">
+                            <i class="fa-solid fa-table-columns"></i> Quick View (3 Parallel)
                         </button>
                     </div>
 
@@ -426,8 +482,8 @@
             });
         });
 
-        // 3. Inline Quick View Toggle
-        const toggleButtons = document.querySelectorAll('.nl-inline-toggle-btn');
+        // 3. Inline Quick View Toggle (3 Parallel Views)
+        const toggleButtons = document.querySelectorAll('.nl-inline-toggle-btn, .nl-parallel-close-trigger');
         toggleButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -436,20 +492,56 @@
                 const box = document.getElementById('nl-expand-box-' + id);
                 if (!box) return;
 
+                const card = btn.closest('.nl-card') || document.querySelector(`.nl-card[data-id="${id}"]`);
+                const cardToggleBtn = card ? card.querySelector('.nl-inline-toggle-btn') : btn;
+
                 const isExpanded = box.style.display !== 'none';
                 if (isExpanded) {
                     box.style.display = 'none';
-                    btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Quick View';
-                    btn.classList.remove('active');
+                    if (card) card.classList.remove('expanded-parallel');
+                    if (cardToggleBtn) {
+                        cardToggleBtn.innerHTML = '<i class="fa-solid fa-table-columns"></i> Quick View (3 Parallel)';
+                        cardToggleBtn.classList.remove('active');
+                    }
                 } else {
+                    // Close any other open parallel cards first for a clean focused view
+                    document.querySelectorAll('.nl-card.expanded-parallel').forEach(c => {
+                        c.classList.remove('expanded-parallel');
+                        const b = c.querySelector('.nl-inline-accordion');
+                        if (b) b.style.display = 'none';
+                        const tBtn = c.querySelector('.nl-inline-toggle-btn');
+                        if (tBtn) {
+                            tBtn.innerHTML = '<i class="fa-solid fa-table-columns"></i> Quick View (3 Parallel)';
+                            tBtn.classList.remove('active');
+                        }
+                    });
+
                     box.style.display = 'block';
-                    btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Collapse';
-                    btn.classList.add('active');
-                    // Increment view on expand
+                    if (card) {
+                        card.classList.add('expanded-parallel');
+                        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                    if (cardToggleBtn) {
+                        cardToggleBtn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Close Parallel View';
+                        cardToggleBtn.classList.add('active');
+                    }
                     incrementViews(id, null);
                 }
             });
         });
+
+        // 3B. Setup Global Toggle 3 Parallel Cards Button if present
+        const globalParallelBtn = document.getElementById('nl-toggle-parallel-rows-btn');
+        if (globalParallelBtn && !globalParallelBtn.hasAttribute('data-bound')) {
+            globalParallelBtn.setAttribute('data-bound', 'true');
+            globalParallelBtn.addEventListener('click', () => {
+                const firstCards = document.querySelectorAll('.nl-card');
+                if (firstCards.length === 0) return;
+                const targetCard = firstCards[0];
+                const tBtn = targetCard.querySelector('.nl-inline-toggle-btn');
+                if (tBtn) tBtn.click();
+            });
+        }
 
         // 4. Interactive Views Buttons
         const viewsBtns = document.querySelectorAll('.nl-views-btn');
