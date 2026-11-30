@@ -15,7 +15,7 @@
     <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="index.css?v=36.0">
+    <link rel="stylesheet" href="index.css?v=37.0">
 </head>
 <body class="blogs-page">
     <!-- Canvas for neural particle background -->
@@ -82,6 +82,8 @@
                     <button class="blog-filter-pill" data-filter="github-copilot"><i class="fa-brands fa-github"></i> GitHub Copilot</button>
                     <button class="blog-filter-pill" data-filter="knowledge"><i class="fa-solid fa-database"></i> Knowledge &amp; RAG</button>
                     <button class="blog-filter-pill" data-filter="enterprise-ai"><i class="fa-solid fa-shield-halved"></i> Enterprise AI</button>
+                    <a href="#newsletter-archive" class="blog-filter-pill" style="text-decoration: none;"><i class="fa-solid fa-newspaper"></i> Weekly Newsletter (100)</a>
+                    <a href="#newsletter-subscribe" class="blog-filter-pill" style="text-decoration: none;"><i class="fa-solid fa-paper-plane"></i> Subscribe Weekly</a>
                 </div>
             </div>
         </section>
@@ -349,6 +351,136 @@
                     </article>
                 </div>
 
+                <!-- Weekly Newsletter Subscription Section -->
+                <section id="newsletter-subscribe" class="newsletter-subscription-section">
+                    <div class="nl-sub-card">
+                        <div class="nl-sub-header">
+                            <div class="nl-sub-badge">
+                                <i class="fa-solid fa-satellite-dish"></i> Weekly Architecture Briefing • Every Sunday
+                            </div>
+                            <h2 class="nl-sub-title">
+                                Subscribe to <span class="gradient-text">The Copilot Studio Dispatch</span>
+                            </h2>
+                            <p class="nl-sub-subtitle">
+                                Join 3,200+ Enterprise Architects, Solutions Leads, and Copilot Developers receiving weekly architectural teardowns, Microsoft AI release breakdowns, and production blueprints every Sunday morning.
+                            </p>
+                        </div>
+
+                        <div class="nl-sub-form-wrapper">
+                            <form class="newsletter-sub-form" autocomplete="off">
+                                <div class="nl-input-group">
+                                    <i class="fa-regular fa-envelope nl-input-icon"></i>
+                                    <input type="email" class="nl-email-input" placeholder="Enter your work email (e.g. architect@enterprise.com)" required aria-label="Email address for weekly newsletter">
+                                </div>
+                                <button type="submit" class="btn btn-primary nl-sub-submit-btn">
+                                    Subscribe Free <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+                            <div class="nl-sub-feedback"></div>
+
+                            <div class="nl-sub-trust-bar">
+                                <span class="nl-trust-item"><i class="fa-solid fa-shield-check"></i> Zero Spam</span>
+                                <span class="nl-trust-item"><i class="fa-solid fa-calendar-check"></i> Every Sunday at 08:00 UTC</span>
+                                <span class="nl-trust-item"><i class="fa-solid fa-users"></i> 3,200+ Architects</span>
+                                <span class="nl-trust-item"><i class="fa-solid fa-lock"></i> 1-Click Unsubscribe</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Weekly Newsletter Archive Section (100 Issues: Jan 2025 - Nov 2026) -->
+                <section id="newsletter-archive" class="newsletter-archive-section">
+                    <div class="nl-archive-header-box">
+                        <div class="status-badge" style="margin-bottom: 1rem;">
+                            <span class="pulse-dot"></span> 100 Consecutive Weekly Editions • 2025 – 2026
+                        </div>
+                        <h2 class="section-title">
+                            The Copilot Studio Dispatch <span class="gradient-text">Weekly Archive</span>
+                        </h2>
+                        <p class="section-subtitle" style="max-width: 820px; margin: 0 auto;">
+                            A comprehensive week-by-week architectural chronicle of Microsoft Copilot Studio, tracing from early generative answers and Dataverse grounding in January 2025 to the Copilot Harness, Computer-Using Agents, and official Gallery solutions in late 2026.
+                        </p>
+
+                        <!-- Key Stats Strip -->
+                        <div class="nl-stats-strip">
+                            <div class="nl-stat-unit">
+                                <i class="fa-solid fa-newspaper" style="color: var(--secondary);"></i>
+                                <span><strong id="nl-total-editions-stat">100</strong> Editions Published</span>
+                            </div>
+                            <div class="nl-stat-unit">
+                                <i class="fa-regular fa-eye" style="color: var(--secondary);"></i>
+                                <span><strong id="nl-total-views-stat">65,000+</strong> Total Views</span>
+                            </div>
+                            <div class="nl-stat-unit">
+                                <i class="fa-solid fa-repeat" style="color: var(--secondary);"></i>
+                                <span><strong>Weekly</strong> Sunday Delivery</span>
+                            </div>
+                            <div class="nl-stat-unit">
+                                <i class="fa-regular fa-comments" style="color: var(--secondary);"></i>
+                                <span><strong id="nl-total-comments-stat">40</strong> Editions with Peer Reviews</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search, Filter & Sort Controls Panel -->
+                    <div class="nl-controls-panel">
+                        <div class="nl-controls-top">
+                            <div class="nl-filter-tabs">
+                                <button type="button" class="nl-filter-btn active" data-filter="all">
+                                    <i class="fa-solid fa-layer-group"></i> All Editions (100)
+                                </button>
+                                <button type="button" class="nl-filter-btn" data-filter="2026">
+                                    <i class="fa-solid fa-bolt"></i> 2026 Recent (48)
+                                </button>
+                                <button type="button" class="nl-filter-btn" data-filter="2025">
+                                    <i class="fa-solid fa-clock-rotate-left"></i> 2025 Archive (52)
+                                </button>
+                                <button type="button" class="nl-filter-btn" data-filter="comments">
+                                    <i class="fa-solid fa-comments"></i> With Discussion (40)
+                                </button>
+                            </div>
+
+                            <div class="nl-sort-wrapper">
+                                <label for="nl-sort-select"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort:</label>
+                                <select id="nl-sort-select" class="nl-sort-select">
+                                    <option value="newest" selected>Newest First (Week 100 &rarr; 1)</option>
+                                    <option value="oldest">Oldest First (Week 1 &rarr; 100)</option>
+                                    <option value="views">Most Viewed (Popularity)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="nl-controls-bottom">
+                            <div class="nl-search-wrapper">
+                                <i class="fa-solid fa-magnifying-glass nl-search-icon"></i>
+                                <input type="text" id="nl-search-input" class="nl-search-box" placeholder="Search by topic, e.g. 'Harness', 'MCP', 'DLP', 'Fabric OneLake', 'Credits', 'Computer-Using Agents'..." aria-label="Search newsletters">
+                                <button type="button" id="nl-search-clear" class="nl-search-clear" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <span id="nl-results-count" class="nl-results-count">Showing 12 of 100 editions</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Card Grid -->
+                    <div id="nl-card-grid" class="nl-card-grid"></div>
+
+                    <!-- Empty Search State -->
+                    <div id="nl-empty-state" class="nl-empty-state" style="display: none;">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <h4>No matching newsletter editions found</h4>
+                        <p>Try searching for topics like "Dataverse", "Multi-Agent", "MCP", "Security", or click "All Editions".</p>
+                    </div>
+
+                    <!-- Pagination / Load More Controls -->
+                    <div id="nl-pagination-controls" class="nl-pagination-controls">
+                        <button type="button" id="nl-load-more-btn" class="btn btn-primary nl-load-more-btn">
+                            Load More Editions (+12) <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <button type="button" id="nl-view-all-btn" class="btn btn-secondary nl-view-all-btn">
+                            View All 100 Editions
+                        </button>
+                    </div>
+                </section>
+
                 <!-- Follow CTA Banner -->
                 <div class="blogs-cta-banner">
                     <div class="blogs-cta-content">
@@ -392,8 +524,84 @@
         </footer>
     </main>
 
+    <!-- Interactive Newsletter Reader Modal -->
+    <div id="nl-reader-modal" class="nl-modal" role="dialog" aria-modal="true" aria-labelledby="nl-modal-title">
+        <div class="nl-modal-container">
+            <!-- Modal Top Bar -->
+            <div class="nl-modal-top-bar">
+                <div class="nl-modal-header-meta">
+                    <span id="nl-modal-issue-badge" class="nl-modal-issue-badge">Issue #100 • Week 48, 2026</span>
+                    <span id="nl-modal-date" class="nl-modal-date">Nov 29, 2026</span>
+                    <span id="nl-modal-category" class="nl-modal-category">Agents &amp; Workflows</span>
+                </div>
+                <div class="nl-modal-top-actions">
+                    <button type="button" id="nl-modal-views-btn" class="nl-modal-action-btn nl-views-btn" title="Click to increment views">
+                        <i class="fa-regular fa-eye"></i> <span id="nl-modal-views-num">1,218</span> views
+                    </button>
+                    <button type="button" id="nl-modal-share-btn" class="nl-modal-action-btn" title="Copy share link">
+                        <i class="fa-regular fa-share-from-square"></i> Share
+                    </button>
+                    <button type="button" id="nl-modal-close-btn" class="nl-modal-close-btn" aria-label="Close modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Modal Content -->
+            <div class="nl-modal-scroll">
+                <h2 id="nl-modal-title" class="nl-modal-title">Enterprise Copilot Architecture Deep Dive</h2>
+                
+                <div id="nl-modal-summary" class="nl-modal-summary-box"></div>
+
+                <div class="nl-modal-takeaway-card">
+                    <div class="nl-modal-takeaway-title">
+                        <i class="fa-solid fa-lightbulb"></i> Architectural Takeaway
+                    </div>
+                    <p id="nl-modal-takeaway" class="nl-modal-takeaway-text"></p>
+                </div>
+
+                <!-- Community Discussion & Peer Reviews -->
+                <div class="nl-modal-comments-section">
+                    <div class="nl-comments-heading-row">
+                        <h4 id="nl-modal-comments-count">
+                            <i class="fa-regular fa-comments"></i> Discussion &amp; Peer Reviews
+                        </h4>
+                    </div>
+
+                    <!-- Dynamic Comments List -->
+                    <div id="nl-modal-comments-list" class="nl-comments-list"></div>
+
+                    <!-- Add Comment Form -->
+                    <div class="nl-add-comment-card">
+                        <h5><i class="fa-solid fa-pen-to-square"></i> Leave a Comment or Reaction</h5>
+                        <form id="nl-modal-comment-form" class="nl-comment-fields">
+                            <input type="text" id="nl-comment-author-input" class="nl-comment-author-input" placeholder="Your Name or Handle (e.g. Alex, Principal AI Architect)">
+                            <textarea id="nl-comment-text-input" class="nl-comment-text-input" placeholder="Share your architectural thoughts, questions, or implementation experience..." required></textarea>
+                            <button type="submit" class="btn btn-primary nl-comment-submit-btn">
+                                Post Comment <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Bar (Prev / Next Week) -->
+            <div class="nl-modal-footer-nav">
+                <button type="button" id="nl-modal-prev-btn" class="nl-modal-nav-btn">
+                    <i class="fa-solid fa-chevron-left"></i> Previous Week
+                </button>
+                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-keyboard"></i> Use &larr; &rarr; keys to navigate</span>
+                <button type="button" id="nl-modal-next-btn" class="nl-modal-nav-btn">
+                    Next Week <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Interactivity Engine -->
-    <script src="main.js?v=33.0"></script>
+    <script src="newsletters-data.js?v=1.0"></script>
+    <script src="newsletters.js?v=1.0"></script>
+    <script src="main.js?v=37.0"></script>
     <script>
         // Interactive Category Filter for Blogs
         document.addEventListener('DOMContentLoaded', () => {
