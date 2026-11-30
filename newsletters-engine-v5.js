@@ -118,11 +118,34 @@
                         feedbackEl.style.display = 'block';
                     }
 
+                    // 1. Save in local storage
                     try {
                         const subs = JSON.parse(localStorage.getItem('sapan_subscribers') || '[]');
                         if (!subs.includes(email)) subs.push(email);
                         localStorage.setItem('sapan_subscribers', JSON.stringify(subs));
                     } catch (err) {}
+
+                    // 2. Transmit instant email notification to sapanpatel1230@gmail.com via FormSubmit
+                    try {
+                        fetch('https://formsubmit.co/ajax/sapanpatel1230@gmail.com', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                _subject: 'New Newsletter Subscriber: ' + email,
+                                _template: 'table',
+                                _captcha: 'false',
+                                SubscriberEmail: email,
+                                SubscriptionType: 'Weekly Copilot Studio Dispatch',
+                                Timestamp: new Date().toLocaleString('en-US', { timeZoneName: 'short' }),
+                                SourcePage: window.location.href
+                            })
+                        }).catch(function(err) {
+                            console.warn('[FormSubmit] Notification dispatch notice:', err);
+                        });
+                    } catch (e) {}
 
                     emailInput.value = '';
 
@@ -665,6 +688,30 @@
                     stored[item.id].comments = item.comments;
                     localStorage.setItem('sapan_nl_overrides', JSON.stringify(stored));
                 } catch (err) {}
+
+                // Notify Sapan via FormSubmit when a new comment is posted
+                try {
+                    fetch('https://formsubmit.co/ajax/sapanpatel1230@gmail.com', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            _subject: 'New Peer Review on Issue #' + item.issue + ' from ' + authorName,
+                            _template: 'table',
+                            _captcha: 'false',
+                            NewsletterIssue: 'Issue #' + item.issue + ' - ' + item.title,
+                            CommenterName: authorName,
+                            CommenterDesignation: authorRole,
+                            CommentText: commentText,
+                            Timestamp: new Date().toLocaleString('en-US', { timeZoneName: 'short' }),
+                            EditionLink: window.location.origin + window.location.pathname + '#issue-' + item.issue
+                        })
+                    }).catch(function(err) {
+                        console.warn('[FormSubmit] Comment notification notice:', err);
+                    });
+                } catch (e) {}
 
                 if (nameInput) nameInput.value = '';
                 if (roleInput) roleInput.value = '';
