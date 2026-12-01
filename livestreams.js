@@ -17,13 +17,6 @@
             .replace(/'/g, '&#039;');
     }
 
-    function getFullMeetingUrl(item) {
-        const base = window.location.origin && window.location.origin !== 'null'
-            ? window.location.origin + window.location.pathname.replace(/[^/]*$/, '')
-            : 'https://sapanpatel1230.github.io/';
-        return base + item.meetingLink;
-    }
-
     function initLivestreams() {
         if (!window.COPILOT_LIVESTREAMS || !Array.isArray(window.COPILOT_LIVESTREAMS)) return;
         streams = window.COPILOT_LIVESTREAMS;
@@ -38,8 +31,6 @@
 
         const upcoming = streams.find(s => s.status === 'upcoming') || streams[0];
         if (!upcoming) return;
-
-        const fullUrl = getFullMeetingUrl(upcoming);
 
         box.innerHTML = `
             <div class="ls-spotlight-card">
@@ -64,22 +55,17 @@
                     </div>
                     <div class="ls-spotlight-meeting-box">
                         <div class="ls-meeting-header">
-                            <i class="fa-solid fa-video"></i> Copilot Studio Meeting Room (1 Hour)
+                            <i class="fa-solid fa-calendar-day"></i> Session Schedule (1 Hour)
                         </div>
-                        <p class="ls-meeting-note">Open the dedicated session link to view the exact 1-hour timing (${escapeHtml(upcoming.date)}) and ${upcoming.attendees} registered attendees.</p>
-                        <div class="ls-meeting-url-preview" title="${escapeHtml(fullUrl)}">
-                            <i class="fa-solid fa-link"></i>
-                            <span>${escapeHtml(fullUrl)}</span>
+                        <p class="ls-meeting-note">Monthly Microsoft Copilot Studio architecture discussion hosted by Sapan Patel.</p>
+                        <div class="ls-spotlight-meta" style="margin-bottom: 1rem;">
+                            <span><i class="fa-regular fa-calendar"></i> ${escapeHtml(upcoming.date)}</span>
+                            <span><i class="fa-regular fa-clock"></i> ${escapeHtml(upcoming.time)}</span>
+                            <span><i class="fa-solid fa-users"></i> ${upcoming.attendees} Registered Attendees</span>
                         </div>
                         <div class="ls-meeting-btn-group">
-                            <a href="${escapeHtml(upcoming.meetingLink)}" class="btn btn-primary ls-join-btn">
-                                <i class="fa-solid fa-video"></i> Open Meeting Room (${upcoming.attendees} Attendees • 1 Hr)
-                            </a>
-                            <button type="button" class="btn btn-secondary ls-copy-link-btn" data-link="${escapeHtml(fullUrl)}">
-                                <i class="fa-regular fa-copy"></i> Copy Link
-                            </button>
-                            <button type="button" class="btn btn-secondary ls-ics-btn" data-id="${escapeHtml(upcoming.id)}">
-                                <i class="fa-regular fa-calendar-plus"></i> Add to Calendar
+                            <button type="button" class="btn btn-primary ls-join-btn ls-ics-btn" data-id="${escapeHtml(upcoming.id)}">
+                                <i class="fa-regular fa-calendar-plus"></i> Add 1-Hour Session to Calendar (.ics)
                             </button>
                         </div>
                     </div>
@@ -111,19 +97,6 @@
         const section = document.getElementById('livestream-discussions');
         if (section) {
             section.addEventListener('click', (e) => {
-                const copyBtn = e.target.closest('.ls-copy-link-btn');
-                if (copyBtn) {
-                    const link = copyBtn.getAttribute('data-link');
-                    if (link && navigator.clipboard) {
-                        navigator.clipboard.writeText(link).then(() => {
-                            const orig = copyBtn.innerHTML;
-                            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-                            setTimeout(() => { copyBtn.innerHTML = orig; }, 2000);
-                        });
-                    }
-                    return;
-                }
-
                 const icsBtn = e.target.closest('.ls-ics-btn');
                 if (icsBtn) {
                     const id = icsBtn.getAttribute('data-id');
@@ -167,7 +140,6 @@
 
         grid.innerHTML = slice.map(item => {
             const isUpcoming = item.status === 'upcoming';
-            const fullUrl = getFullMeetingUrl(item);
             return `
                 <article class="ls-card ${isUpcoming ? 'ls-card-upcoming' : ''}">
                     <div class="ls-card-top">
@@ -198,13 +170,7 @@
                     </div>
 
                     <div class="ls-card-actions">
-                        <a href="${escapeHtml(item.meetingLink)}" class="btn btn-primary ls-card-meet-btn">
-                            <i class="fa-solid fa-video"></i> ${isUpcoming ? 'Open Meeting' : 'Meeting Link'} (${item.attendees} • 1 Hr)
-                        </a>
-                        <button type="button" class="btn btn-secondary ls-copy-link-btn" data-link="${escapeHtml(fullUrl)}" title="Copy Meeting Link">
-                            <i class="fa-regular fa-copy"></i>
-                        </button>
-                        <button type="button" class="btn btn-secondary ls-agenda-toggle-btn" data-id="${escapeHtml(item.id)}">
+                        <button type="button" class="btn btn-secondary ls-agenda-toggle-btn" style="flex: 1; justify-content: center;" data-id="${escapeHtml(item.id)}">
                             <i class="fa-solid fa-list-ul"></i> Discussion Notes
                         </button>
                     </div>
@@ -218,7 +184,6 @@
     }
 
     function downloadIcs(item) {
-        const fullUrl = getFullMeetingUrl(item);
         const icsContent = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
@@ -229,8 +194,7 @@
             'DTSTART:' + item.icsStart,
             'DTEND:' + item.icsEnd,
             'SUMMARY:Microsoft Copilot Studio Livestream - ' + item.title,
-            'DESCRIPTION:' + item.summary + '\\n\\nMeeting Room: ' + fullUrl,
-            'LOCATION:' + fullUrl,
+            'DESCRIPTION:' + item.summary,
             'END:VEVENT',
             'END:VCALENDAR'
         ].join('\r\n');

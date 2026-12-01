@@ -17,7 +17,6 @@ window.COPILOT_LIVESTREAMS = [
       "Copilot Harness updates and autonomous reasoning guardrails",
       "Live Q&A: Scaling from pilot bots to enterprise agent fleets"
     ],
-    meetingLink: "meeting.html?id=live-2026-12",
     icsStart: "20261219T150000Z",
     icsEnd: "20261219T160000Z",
     attendees: 340,
@@ -40,7 +39,6 @@ window.COPILOT_LIVESTREAMS = [
       "Rendering interactive Agentic UI widgets inside SharePoint",
       "Handling SSO and Entra ID delegated user context"
     ],
-    meetingLink: "meeting.html?id=live-2026-11",
     icsStart: "20261121T150000Z",
     icsEnd: "20261121T160000Z",
     attendees: 412,
@@ -63,7 +61,6 @@ window.COPILOT_LIVESTREAMS = [
       "IT Service Desk Assistant: ServiceNow & Jira autonomous ticket triage",
       "Packaging solutions for Microsoft Copilot Studio Gallery review"
     ],
-    meetingLink: "meeting.html?id=live-2026-10",
     icsStart: "20261024T140000Z",
     icsEnd: "20261024T150000Z",
     attendees: 485,
@@ -86,7 +83,6 @@ window.COPILOT_LIVESTREAMS = [
       "Designing zero-hardcode connector references",
       "Pre-submission security and reliability checklist"
     ],
-    meetingLink: "meeting.html?id=live-2026-09",
     icsStart: "20260919T140000Z",
     icsEnd: "20260919T150000Z",
     attendees: 368,
@@ -109,7 +105,6 @@ window.COPILOT_LIVESTREAMS = [
       "Context variable passing to live human support agents",
       "Latency benchmarking for real-time voice interactions"
     ],
-    meetingLink: "meeting.html?id=live-2026-08",
     icsStart: "20260822T140000Z",
     icsEnd: "20260822T150000Z",
     attendees: 329,
@@ -132,7 +127,6 @@ window.COPILOT_LIVESTREAMS = [
       "Tracking agent tool invocations in Microsoft Purview",
       "Blocking unauthorized external webhook exfiltration"
     ],
-    meetingLink: "meeting.html?id=live-2026-07",
     icsStart: "20260718T140000Z",
     icsEnd: "20260718T150000Z",
     attendees: 394,
@@ -155,7 +149,6 @@ window.COPILOT_LIVESTREAMS = [
       "Diagnosing low-confidence fallback triggers via Analytics",
       "Integrating Azure Application Insights custom telemetry"
     ],
-    meetingLink: "meeting.html?id=live-2026-06",
     icsStart: "20260620T140000Z",
     icsEnd: "20260620T150000Z",
     attendees: 310,
@@ -178,7 +171,6 @@ window.COPILOT_LIVESTREAMS = [
       "Handling API pagination and rate limits inside agent actions",
       "Error-resilient OpenAPI schemas for LLM tool calling"
     ],
-    meetingLink: "meeting.html?id=live-2026-05",
     icsStart: "20260523T140000Z",
     icsEnd: "20260523T150000Z",
     attendees: 288,
@@ -201,7 +193,6 @@ window.COPILOT_LIVESTREAMS = [
       "Stateful Adaptive Card approval loops in Microsoft Teams",
       "Timeout and escalation fallback strategies"
     ],
-    meetingLink: "meeting.html?id=live-2026-04",
     icsStart: "20260418T140000Z",
     icsEnd: "20260418T150000Z",
     attendees: 305,
@@ -224,7 +215,6 @@ window.COPILOT_LIVESTREAMS = [
       "Sharing Dataverse tables and business rules seamlessly",
       "Unified environment strategy and deployment pipelines"
     ],
-    meetingLink: "meeting.html?id=live-2026-03",
     icsStart: "20260321T140000Z",
     icsEnd: "20260321T150000Z",
     attendees: 274,
@@ -247,7 +237,6 @@ window.COPILOT_LIVESTREAMS = [
       "Defending RAG pipelines from poisoned SharePoint documents",
       "Configuring strict system prompt boundaries"
     ],
-    meetingLink: "meeting.html?id=live-2026-02",
     icsStart: "20260221T150000Z",
     icsEnd: "20260221T160000Z",
     attendees: 342,
@@ -270,7 +259,6 @@ window.COPILOT_LIVESTREAMS = [
       "Writing high-signal tool descriptions for accurate selection",
       "Debugging multi-step reasoning traces"
     ],
-    meetingLink: "meeting.html?id=live-2026-01",
     icsStart: "20260124T150000Z",
     icsEnd: "20260124T160000Z",
     attendees: 298,
@@ -293,7 +281,6 @@ window.COPILOT_LIVESTREAMS = [
       "Top 5 architectural pitfalls we eliminated in 2025",
       "Community Q&A and 2026 predictions"
     ],
-    meetingLink: "meeting.html?id=live-2025-12",
     icsStart: "20251220T150000Z",
     icsEnd: "20251220T160000Z",
     attendees: 265,
@@ -316,7 +303,6 @@ window.COPILOT_LIVESTREAMS = [
       "Permission trimming and user-level document security",
       "Tuning citations and reducing hallucination rates"
     ],
-    meetingLink: "meeting.html?id=live-2025-11",
     icsStart: "20251122T150000Z",
     icsEnd: "20251122T160000Z",
     attendees: 248,
@@ -339,7 +325,6 @@ window.COPILOT_LIVESTREAMS = [
       "Combining UI actions with deterministic Power Automate Desktop flows",
       "Guardrails for credential handling and screen validation"
     ],
-    meetingLink: "meeting.html?id=live-2025-10",
     icsStart: "20251018T140000Z",
     icsEnd: "20251018T150000Z",
     attendees: 231,
@@ -362,7 +347,6 @@ window.COPILOT_LIVESTREAMS = [
       "Offloading math and data transforms to deterministic PowerFx",
       "Setting Power Platform capacity alerts and tenant quotas"
     ],
-    meetingLink: "meeting.html?id=live-2025-09",
     icsStart: "20250920T140000Z",
     icsEnd: "20250920T150000Z",
     attendees: 214,
@@ -385,7 +369,6 @@ window.COPILOT_LIVESTREAMS = [
       "Preventing circular routing loops between specialist agents",
       "Cross-agent telemetry and unified user experience"
     ],
-    meetingLink: "meeting.html?id=live-2025-08",
     icsStart: "20250823T140000Z",
     icsEnd: "20250823T150000Z",
     attendees: 196,
@@ -408,7 +391,6 @@ window.COPILOT_LIVESTREAMS = [
       "Exposing internal SQL & DevOps tools via authenticated MCP servers",
       "Security boundaries for MCP tool invocations"
     ],
-    meetingLink: "meeting.html?id=live-2025-07",
     icsStart: "20250719T140000Z",
     icsEnd: "20250719T150000Z",
     attendees: 178,
@@ -431,7 +413,6 @@ window.COPILOT_LIVESTREAMS = [
       "Configuring Dataverse & Microsoft 365 event triggers",
       "Live Q&A on autonomous agent safety and logging"
     ],
-    meetingLink: "meeting.html?id=live-2025-06",
     icsStart: "20250621T140000Z",
     icsEnd: "20250621T150000Z",
     attendees: 145,
