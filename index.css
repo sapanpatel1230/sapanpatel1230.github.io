@@ -6096,3 +6096,177 @@ html, body {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   FIX SPOTLIGHT OVERFLOW & DEDICATED MEETING ROOM PAGE STYLES
+   ========================================================================== */
+.ls-spotlight-card {
+    overflow: hidden;
+}
+
+.ls-spotlight-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.ls-spotlight-info,
+.ls-spotlight-meeting-box {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.ls-meeting-url-preview {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.ls-meeting-url-preview span {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.meeting-room-section {
+    padding-top: 8.5rem;
+    padding-bottom: 4rem;
+    min-height: 85vh;
+}
+
+.meeting-room-card {
+    background: radial-gradient(circle at 0% 0%, rgba(6, 182, 212, 0.1) 0%, rgba(139, 92, 246, 0.06) 50%, rgba(10, 15, 29, 0.92) 100%);
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    border-radius: 20px;
+    padding: 2.25rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(6, 182, 212, 0.15);
+    backdrop-filter: blur(16px);
+}
+
+.mr-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.mr-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+}
+
+.mr-subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+}
+
+.mr-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.mr-fact-box {
+    background: rgba(5, 10, 24, 0.85);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    border-radius: 14px;
+    padding: 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.mr-fact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(6, 182, 212, 0.12);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.mr-fact-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+}
+
+.mr-fact-value {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+}
+
+.mr-fact-sub {
+    font-size: 0.78rem;
+    color: var(--secondary);
+    margin-top: 0.25rem;
+}
+
+.mr-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.mr-agenda-box,
+.mr-action-panel {
+    background: rgba(13, 20, 39, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 1.4rem;
+    min-width: 0;
+}
+
+.mr-agenda-box h3,
+.mr-action-panel h3 {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mr-agenda-box h3 i,
+.mr-action-panel h3 i {
+    color: var(--secondary);
+}
+
+.mr-highlight-pill {
+    margin-top: 1rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: #c4b5fd;
+    font-size: 0.84rem;
+}
+
+@media (max-width: 900px) {
+    .mr-facts-grid,
+    .mr-content-grid,
+    .ls-spotlight-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .meeting-room-card {
+        padding: 1.35rem;
+    }
+}

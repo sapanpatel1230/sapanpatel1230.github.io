@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copilot Studio Livestream Meeting Room | Sapan Patel</title>
+    <meta name="description" content="Microsoft Copilot Studio Monthly Livestream Discussion & Meeting Room hosted by Sapan Patel.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css?v=43.0">
+</head>
+<body class="blogs-page">
+    <canvas id="particle-canvas"></canvas>
+
+    <header class="header">
+        <div class="logo">
+            <a href="index.html" class="logo-link" title="Return to Sapan Patel Portfolio">
+                <span class="logo-main"><span class="logo-accent">&lt;</span>Sapan<span class="logo-accent">.AI /&gt;</span></span>
+                <span class="logo-tagline">Pilot of CoPilot</span>
+            </a>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Portfolio</a>
+            <a href="blogs.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Blogs &amp; Livestreams</a>
+            <a href="blogs.html#newsletter-archive" class="nav-link">Newsletter</a>
+        </nav>
+        <div class="header-cta">
+            <a href="blogs.html#livestream-discussions" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-video"></i> All 19 Sessions
+            </a>
+        </div>
+        <button class="mobile-menu-btn" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="mobile-nav">
+        <a href="index.html" class="mobile-link">Portfolio</a>
+        <a href="blogs.html" class="mobile-link">Blogs &amp; Livestreams</a>
+        <a href="blogs.html#livestream-discussions" class="mobile-link">All 19 Sessions</a>
+    </div>
+
+    <main class="blogs-main">
+        <section class="section meeting-room-section">
+            <div class="container">
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="blogs.html#livestream-discussions" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-arrow-left"></i> Back to All Monthly Livestreams
+                    </a>
+                </div>
+
+                <div id="meeting-room-root" class="meeting-room-card">
+                    <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: var(--secondary);"></i>
+                        <p style="margin-top: 1rem;">Loading Microsoft Copilot Studio Meeting Room...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="livestreams-data.js?v=2.0"></script>
+    <script src="main.js?v=37.0"></script>
+    <script>
+        (function () {
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function downloadIcs(item, shareUrl) {
+                const ics = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Sapan Patel//Copilot Studio Livestream//EN',
+                    'BEGIN:VEVENT',
+                    'UID:' + item.id + '@sapanpatel1230.github.io',
+                    'DTSTAMP:20261201T000000Z',
+                    'DTSTART:' + item.icsStart,
+                    'DTEND:' + item.icsEnd,
+                    'SUMMARY:Microsoft Copilot Studio Livestream - ' + item.title,
+                    'DESCRIPTION:' + item.summary + '\\n\\nMeeting Room: ' + shareUrl,
+                    'LOCATION:' + shareUrl,
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+                const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = item.id + '-copilot-studio-1hr.ics';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const root = document.getElementById('meeting-room-root');
+                const list = window.COPILOT_LIVESTREAMS || [];
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get('id');
+                const item = list.find(s => s.id === id) || list[0];
+
+                if (!item || !root) {
+                    if (root) root.innerHTML = '<p style="text-align:center;">Session not found.</p>';
+                    return;
+                }
+
+                document.title = item.monthYear + ' Livestream | ' + item.title;
+                const isUpcoming = item.status === 'upcoming';
+                const shareUrl = window.location.origin + window.location.pathname + '?id=' + item.id;
+                const attendeeLabel = isUpcoming ? item.attendees + ' Registered Attendees' : item.attendees + ' Verified Attendees';
+
+                root.innerHTML = `
+                    <div class="mr-top-bar">
+                        <span class="ls-status-pill ${isUpcoming ? 'upcoming' : 'recorded'}">
+                            ${isUpcoming ? '<span class="ls-live-dot"></span> UPCOMING LIVE • 1-HOUR SESSION' : '<i class="fa-solid fa-circle-play"></i> RECORDED SESSION • 1-HOUR ARCHIVE'}
+                        </span>
+                        <span class="ls-topic-pill"><i class="fa-brands fa-microsoft"></i> ${escapeHtml(item.topicFocus)}</span>
+                    </div>
+
+                    <h1 class="mr-title">${escapeHtml(item.title)}</h1>
+                    <p class="mr-subtitle">${escapeHtml(item.summary)}</p>
+
+                    <!-- Exact Timing & Exact Attendees Highlights -->
+                    <div class="mr-facts-grid">
+                        <div class="mr-fact-box">
+                            <div class="mr-fact-icon"><i class="fa-regular fa-calendar-check"></i></div>
+                            <div>
+                                <div class="mr-fact-label">Session Date</div>
+                                <div class="mr-fact-value">${escapeHtml(item.date)} (${escapeHtml(item.monthYear)})</div>
+                            </div>
+                        </div>
+                        <div class="mr-fact-box">
+                            <div class="mr-fact-icon"><i class="fa-regular fa-clock"></i></div>
+                            <div>
+                                <div class="mr-fact-label">1-Hour Meeting Timing</div>
+                                <div class="mr-fact-value">${escapeHtml(item.time)}</div>
+                                <div class="mr-fact-sub">Exact Duration: ${escapeHtml(item.duration)}</div>
+                            </div>
+                        </div>
+                        <div class="mr-fact-box">
+                            <div class="mr-fact-icon"><i class="fa-solid fa-users"></i></div>
+                            <div>
+                                <div class="mr-fact-label">Exact Attendees</div>
+                                <div class="mr-fact-value">${escapeHtml(attendeeLabel)}</div>
+                                <div class="mr-fact-sub">Host: Sapan Patel (Pilot of CoPilot)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mr-content-grid">
+                        <div class="mr-agenda-box">
+                            <h3><i class="fa-solid fa-list-check"></i> 60-Minute Discussion Agenda</h3>
+                            <ul class="ls-agenda-list">
+                                ${item.agenda.map(a => `<li><i class="fa-solid fa-check"></i> ${escapeHtml(a)}</li>`).join('')}
+                            </ul>
+                            <div class="mr-highlight-pill">
+                                <i class="fa-solid fa-bolt"></i> ${escapeHtml(item.highlights)}
+                            </div>
+                        </div>
+
+                        <div class="mr-action-panel">
+                            <h3><i class="fa-solid fa-link"></i> Meeting Room Link</h3>
+                            <p class="ls-meeting-note">Share this exact link to showcase this ${escapeHtml(item.date)} 1-hour session and its ${item.attendees} attendees.</p>
+                            <div class="ls-meeting-url-preview" title="${escapeHtml(shareUrl)}">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>${escapeHtml(shareUrl)}</span>
+                            </div>
+                            <div class="ls-meeting-btn-group">
+                                <button type="button" id="mr-copy-btn" class="btn btn-primary ls-join-btn">
+                                    <i class="fa-regular fa-copy"></i> Copy Meeting Link
+                                </button>
+                                <button type="button" id="mr-ics-btn" class="btn btn-secondary">
+                                    <i class="fa-regular fa-calendar-plus"></i> Add 1-Hr Invite (.ics)
+                                </button>
+                                <a href="blogs.html#livestream-discussions" class="btn btn-secondary">
+                                    <i class="fa-solid fa-table-cells"></i> All 19 Sessions
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('mr-copy-btn').addEventListener('click', function () {
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(shareUrl).then(() => {
+                            this.innerHTML = '<i class="fa-solid fa-check"></i> Link Copied!';
+                            setTimeout(() => {
+                                this.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Meeting Link';
+                            }, 2000);
+                        });
+                    }
+                });
+
+                document.getElementById('mr-ics-btn').addEventListener('click', () => {
+                    downloadIcs(item, shareUrl);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

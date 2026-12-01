@@ -17,6 +17,13 @@
             .replace(/'/g, '&#039;');
     }
 
+    function getFullMeetingUrl(item) {
+        const base = window.location.origin && window.location.origin !== 'null'
+            ? window.location.origin + window.location.pathname.replace(/[^/]*$/, '')
+            : 'https://sapanpatel1230.github.io/';
+        return base + item.meetingLink;
+    }
+
     function initLivestreams() {
         if (!window.COPILOT_LIVESTREAMS || !Array.isArray(window.COPILOT_LIVESTREAMS)) return;
         streams = window.COPILOT_LIVESTREAMS;
@@ -32,6 +39,8 @@
         const upcoming = streams.find(s => s.status === 'upcoming') || streams[0];
         if (!upcoming) return;
 
+        const fullUrl = getFullMeetingUrl(upcoming);
+
         box.innerHTML = `
             <div class="ls-spotlight-card">
                 <div class="ls-spotlight-top">
@@ -46,8 +55,8 @@
                         <p class="ls-spotlight-desc">${escapeHtml(upcoming.summary)}</p>
                         <div class="ls-spotlight-meta">
                             <span><i class="fa-regular fa-calendar"></i> ${escapeHtml(upcoming.date)}</span>
-                            <span><i class="fa-regular fa-clock"></i> ${escapeHtml(upcoming.time)} (${escapeHtml(upcoming.duration)})</span>
-                            <span><i class="fa-solid fa-users"></i> ${upcoming.attendees}+ Registered</span>
+                            <span><i class="fa-regular fa-clock"></i> ${escapeHtml(upcoming.time)} • ${escapeHtml(upcoming.duration)}</span>
+                            <span><i class="fa-solid fa-users"></i> ${upcoming.attendees} Registered Attendees</span>
                         </div>
                         <ul class="ls-agenda-list">
                             ${upcoming.agenda.map(a => `<li><i class="fa-solid fa-check"></i> ${escapeHtml(a)}</li>`).join('')}
@@ -55,18 +64,18 @@
                     </div>
                     <div class="ls-spotlight-meeting-box">
                         <div class="ls-meeting-header">
-                            <i class="fa-solid fa-video"></i> Microsoft Teams Meeting Room
+                            <i class="fa-solid fa-video"></i> Copilot Studio Meeting Room (1 Hour)
                         </div>
-                        <p class="ls-meeting-note">Open the live session directly or save the meeting invite to your calendar.</p>
-                        <div class="ls-meeting-url-preview" title="${escapeHtml(upcoming.meetingLink)}">
+                        <p class="ls-meeting-note">Open the dedicated session link to view the exact 1-hour timing (${escapeHtml(upcoming.date)}) and ${upcoming.attendees} registered attendees.</p>
+                        <div class="ls-meeting-url-preview" title="${escapeHtml(fullUrl)}">
                             <i class="fa-solid fa-link"></i>
-                            <span>${escapeHtml(upcoming.meetingLink)}</span>
+                            <span>${escapeHtml(fullUrl)}</span>
                         </div>
                         <div class="ls-meeting-btn-group">
-                            <a href="${escapeHtml(upcoming.meetingLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary ls-join-btn">
-                                <i class="fa-solid fa-video"></i> Join Teams Meeting
+                            <a href="${escapeHtml(upcoming.meetingLink)}" class="btn btn-primary ls-join-btn">
+                                <i class="fa-solid fa-video"></i> Open Meeting Room (${upcoming.attendees} Attendees • 1 Hr)
                             </a>
-                            <button type="button" class="btn btn-secondary ls-copy-link-btn" data-link="${escapeHtml(upcoming.meetingLink)}">
+                            <button type="button" class="btn btn-secondary ls-copy-link-btn" data-link="${escapeHtml(fullUrl)}">
                                 <i class="fa-regular fa-copy"></i> Copy Link
                             </button>
                             <button type="button" class="btn btn-secondary ls-ics-btn" data-id="${escapeHtml(upcoming.id)}">
@@ -99,7 +108,6 @@
             });
         }
 
-        // Delegate copy link and calendar downloads
         const section = document.getElementById('livestream-discussions');
         if (section) {
             section.addEventListener('click', (e) => {
@@ -159,6 +167,7 @@
 
         grid.innerHTML = slice.map(item => {
             const isUpcoming = item.status === 'upcoming';
+            const fullUrl = getFullMeetingUrl(item);
             return `
                 <article class="ls-card ${isUpcoming ? 'ls-card-upcoming' : ''}">
                     <div class="ls-card-top">
@@ -176,7 +185,7 @@
                     <p class="ls-card-desc">${escapeHtml(item.summary)}</p>
 
                     <div class="ls-card-meta">
-                        <span><i class="fa-regular fa-clock"></i> ${escapeHtml(item.date)} • ${escapeHtml(item.duration)}</span>
+                        <span><i class="fa-regular fa-clock"></i> ${escapeHtml(item.date)} • ${escapeHtml(item.time)} (${escapeHtml(item.duration)})</span>
                         <span><i class="fa-solid fa-users"></i> ${item.attendees} attendees</span>
                     </div>
 
@@ -189,10 +198,10 @@
                     </div>
 
                     <div class="ls-card-actions">
-                        <a href="${escapeHtml(item.meetingLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary ls-card-meet-btn">
-                            <i class="fa-solid fa-video"></i> ${isUpcoming ? 'Join Meeting' : 'Meeting / Replay Link'}
+                        <a href="${escapeHtml(item.meetingLink)}" class="btn btn-primary ls-card-meet-btn">
+                            <i class="fa-solid fa-video"></i> ${isUpcoming ? 'Open Meeting' : 'Meeting Link'} (${item.attendees} • 1 Hr)
                         </a>
-                        <button type="button" class="btn btn-secondary ls-copy-link-btn" data-link="${escapeHtml(item.meetingLink)}" title="Copy Teams Meeting Link">
+                        <button type="button" class="btn btn-secondary ls-copy-link-btn" data-link="${escapeHtml(fullUrl)}" title="Copy Meeting Link">
                             <i class="fa-regular fa-copy"></i>
                         </button>
                         <button type="button" class="btn btn-secondary ls-agenda-toggle-btn" data-id="${escapeHtml(item.id)}">
@@ -209,6 +218,7 @@
     }
 
     function downloadIcs(item) {
+        const fullUrl = getFullMeetingUrl(item);
         const icsContent = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
@@ -219,8 +229,8 @@
             'DTSTART:' + item.icsStart,
             'DTEND:' + item.icsEnd,
             'SUMMARY:Microsoft Copilot Studio Livestream - ' + item.title,
-            'DESCRIPTION:' + item.summary + '\\n\\nJoin Teams Meeting: ' + item.meetingLink,
-            'LOCATION:' + item.meetingLink,
+            'DESCRIPTION:' + item.summary + '\\n\\nMeeting Room: ' + fullUrl,
+            'LOCATION:' + fullUrl,
             'END:VEVENT',
             'END:VCALENDAR'
         ].join('\r\n');
@@ -229,7 +239,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = item.id + '-copilot-studio-livestream.ics';
+        a.download = item.id + '-copilot-studio-1hr.ics';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
