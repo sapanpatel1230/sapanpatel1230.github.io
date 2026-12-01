@@ -15,7 +15,7 @@
     <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="index.css?v=41.0">
+    <link rel="stylesheet" href="index.css?v=42.0">
 </head>
 <body class="blogs-page">
     <!-- Canvas for neural particle background -->
@@ -82,6 +82,7 @@
                     <button class="blog-filter-pill" data-filter="github-copilot"><i class="fa-brands fa-github"></i> GitHub Copilot</button>
                     <button class="blog-filter-pill" data-filter="knowledge"><i class="fa-solid fa-database"></i> Knowledge &amp; RAG</button>
                     <button class="blog-filter-pill" data-filter="enterprise-ai"><i class="fa-solid fa-shield-halved"></i> Enterprise AI</button>
+                    <a href="#livestream-discussions" class="blog-filter-pill" style="text-decoration: none;"><i class="fa-solid fa-video"></i> Monthly Livestreams (19)</a>
                     <a href="#newsletter-archive" class="blog-filter-pill" style="text-decoration: none;"><i class="fa-solid fa-newspaper"></i> Weekly Newsletter (100)</a>
                     <a href="#newsletter-subscribe" class="blog-filter-pill" style="text-decoration: none;"><i class="fa-solid fa-paper-plane"></i> Subscribe Weekly</a>
                 </div>
@@ -388,6 +389,50 @@
                     </div>
                 </section>
 
+                <!-- Monthly Microsoft Copilot Studio Livestream Discussions (June 2025 - Dec 2026) -->
+                <section id="livestream-discussions" class="livestream-section">
+                    <div class="ls-header-box">
+                        <div class="status-badge" style="margin-bottom: 1rem;">
+                            <span class="pulse-dot"></span> Monthly Live Series • Microsoft Copilot Studio Only
+                        </div>
+                        <h2 class="section-title">
+                            Monthly <span class="gradient-text">Copilot Studio Livestream</span> Discussions
+                        </h2>
+                        <p class="section-subtitle" style="max-width: 800px; margin: 0 auto;">
+                            19 consecutive monthly architecture roundtables, live demos, and open Q&amp;A sessions dedicated exclusively to Microsoft Copilot Studio — from June 2025 through December 2026.
+                        </p>
+                    </div>
+
+                    <!-- Next Upcoming Livestream Spotlight -->
+                    <div id="ls-upcoming-spotlight"></div>
+
+                    <!-- Filter Controls -->
+                    <div class="ls-filter-bar">
+                        <button type="button" class="ls-filter-btn active" data-filter="all">
+                            <i class="fa-solid fa-layer-group"></i> All Sessions (19)
+                        </button>
+                        <button type="button" class="ls-filter-btn" data-filter="upcoming">
+                            <i class="fa-solid fa-tower-broadcast"></i> Upcoming Live (1)
+                        </button>
+                        <button type="button" class="ls-filter-btn" data-filter="2026">
+                            <i class="fa-solid fa-bolt"></i> 2026 Sessions (12)
+                        </button>
+                        <button type="button" class="ls-filter-btn" data-filter="2025">
+                            <i class="fa-solid fa-clock-rotate-left"></i> 2025 Sessions (7)
+                        </button>
+                    </div>
+
+                    <!-- Livestream Cards Grid -->
+                    <div id="ls-card-grid" class="ls-card-grid"></div>
+
+                    <!-- Show All Button -->
+                    <div id="ls-pagination-wrap" class="ls-pagination-wrap">
+                        <button type="button" id="ls-show-more-btn" class="btn btn-secondary">
+                            View All 19 Monthly Livestreams <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </section>
+
                 <!-- Weekly Newsletter Archive Section (100 Issues: Jan 2025 - Nov 2026) -->
                 <section id="newsletter-archive" class="newsletter-archive-section">
                     <div class="nl-archive-header-box">
@@ -614,6 +659,8 @@
     </div>
 
     <!-- Interactivity Engine -->
+    <script src="livestreams-data.js?v=1.0"></script>
+    <script src="livestreams.js?v=1.0"></script>
     <script src="newsletters-data-v5.js?v=7.0"></script>
     <script src="newsletters-engine-v5.js?v=7.0"></script>
     <script src="main.js?v=37.0"></script>
