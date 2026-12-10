@@ -3749,5 +3749,51 @@ window.COPILOT_NEWSLETTERS = [
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Autonomous Action Trigger (Issue #100)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"AutonomousHandoff\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicSuccessHandoff),\n    TriggerSystemEscalation(\"Invalid Grounding Payload\")\n);"
     }
+  },
+  {
+    "id": "issue-101",
+    "issue": 101,
+    "dateFormatted": "Dec 06, 2026",
+    "year": 2026,
+    "month": "December",
+    "weekLabel": "Week 49, 2026",
+    "title": "4 Official Microsoft Copilot Studio Gallery Solutions: Executive Briefing & Deck Automation",
+    "category": "Agents & Workflows",
+    "summary": "Architectural deep dive into our 2 newest solutions published on the official Microsoft Copilot Studio Gallery\u2014Executive Meeting Briefing Agent and Presentation Deck Generator\u2014bringing the total to 4 published enterprise templates.",
+    "takeaway": "Modular topic orchestration and structured output schemas enable rapid shipping of production-ready productivity agents to the official Microsoft Copilot Studio Gallery.",
+    "views": 1234,
+    "comments": [
+      {
+        "author": "Arnav",
+        "role": "Lead Cloud Solutions Architect",
+        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arnav",
+        "text": "4 official Microsoft Copilot Studio Gallery solutions is a massive milestone Sapan! The Executive Meeting Briefing Agent pattern is super clean.",
+        "date": "Dec 07, 2026"
+      },
+      {
+        "author": "Ben",
+        "role": "Senior M365 Consultant",
+        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Ben",
+        "text": "Already testing the Presentation Deck Generator structure with our consulting team\u2014saves hours of storyboarding.",
+        "date": "Dec 08, 2026"
+      }
+    ],
+    "featured": true,
+    "readTime": "5 min read",
+    "fullArticle": {
+      "overview": [
+        "In this edition of The Copilot Studio Dispatch (Issue #101), we break down the production realities of 4 Official Microsoft Copilot Studio Gallery Solutions: Executive Briefing & Deck Automation within enterprise Microsoft Copilot Studio environments.",
+        "Following our earlier IT Service Desk Assistant and Agent DLP Security Guard releases, Microsoft has selected and published two more productivity-focused solutions: the Executive Meeting Briefing Agent and the Presentation Deck Generator.",
+        "When architecting reusable gallery templates in 2026, reliability depends on clean separation between placeholder/mock data connectors, deterministic PowerFx output shaping, and strict schema validation."
+      ],
+      "keyPoints": [
+        "Executive Meeting Briefing Agent: Synthesizes upcoming calendar events, recent email exchanges, and attendee context into structured pre-meeting dossiers.",
+        "Presentation Deck Generator: Transforms raw notes and briefs into structured slide outlines, corporate template selections, and speaker notes.",
+        "Zero-Hardcode Packaging: Uses environment variables and modular topic structures so enterprise makers can import and wire live connectors safely.",
+        "Auditability & Governance: Aligned with Copilot Studio Gallery security review standards and DLP connector boundaries."
+      ],
+      "snippetType": "PowerFx Autonomous Action Rule",
+      "codeSnippet": "// PowerFx Briefing & Deck Output Guardrail (Issue #101)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"GalleryTemplateFlow\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicStructuredOutput),\n    TriggerSystemEscalation(\"Missing Briefing or Outline Input\")\n);"
+    }
   }
 ];
