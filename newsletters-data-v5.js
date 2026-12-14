@@ -3795,5 +3795,51 @@ window.COPILOT_NEWSLETTERS = [
       "snippetType": "PowerFx Autonomous Action Rule",
       "codeSnippet": "// PowerFx Briefing & Deck Output Guardrail (Issue #101)\nSet(\n    GlobalAgentState,\n    {\n        ExecutionId: GUID(),\n        AgentTimestamp: Now(),\n        TopicCategory: \"Agents & Workflows\",\n        IsGroundingValid: !IsBlank(AgentInputPayload),\n        ExecutionMode: \"GalleryTemplateFlow\"\n    }\n);\nIf(\n    GlobalAgentState.IsGroundingValid,\n    Navigate(TopicStructuredOutput),\n    TriggerSystemEscalation(\"Missing Briefing or Outline Input\")\n);"
     }
+  },
+  {
+    "id": "issue-102",
+    "issue": 102,
+    "dateFormatted": "Dec 13, 2026",
+    "year": 2026,
+    "month": "December",
+    "weekLabel": "Week 50, 2026",
+    "title": "MCP Apps (Preview) & Urgent Dec 23 Defender Agent Guardrails Migration in Copilot Studio",
+    "category": "MCP & Connectors",
+    "summary": "Deep dive into Microsoft Copilot Studio's new Model Context Protocol (MCP) Apps preview for interactive in-chat UIs, third-party model governance (Anthropic & xAI), and the urgent December 23 Microsoft Defender agent guardrail migration deadline.",
+    "takeaway": "Organizations must recreate and enable Defender AI agent blocking rules before December 23, 2026, or legacy protections will silently downgrade to audit-only mode.",
+    "views": 1251,
+    "comments": [
+      {
+        "author": "Staski",
+        "role": "Principal Security Architect",
+        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Staski",
+        "text": "Critical heads-up on the December 23 Defender guardrail cutoff! Most teams had no idea existing blocking rules won't auto-migrate.",
+        "date": "Dec 14, 2026"
+      },
+      {
+        "author": "Muskan",
+        "role": "Enterprise AI Engineer",
+        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Muskan",
+        "text": "MCP Apps in preview is a game changer\u2014rendering live interactive metrics right inside Copilot conversations removes so much app-switching.",
+        "date": "Dec 14, 2026"
+      }
+    ],
+    "featured": true,
+    "readTime": "5 min read",
+    "fullArticle": {
+      "overview": [
+        "In this edition of The Copilot Studio Dispatch (Issue #102), we examine Microsoft's December 2026 Copilot Studio platform updates: Interactive MCP Apps (Preview), multi-model admin governance, and a critical security deadline.",
+        "First, Copilot Studio now supports Model Context Protocol (MCP) Apps in preview, allowing agents to render rich interactive UI components directly from certified MCP servers inside Copilot conversations so users can inspect live metrics and approve actions without switching apps.",
+        "Second, administrators face an urgent December 23, 2026 deadline as legacy Defender agent onboarding retires: pre-existing blocking rules will not auto-migrate and will fall back to audit-only mode unless new blocking rules are explicitly enabled."
+      ],
+      "keyPoints": [
+        "MCP Apps (Preview): Surfaces interactive, server-driven UI widgets inside Microsoft Copilot Studio chat turns for dynamic decision-making.",
+        "Defender Guardrails Cutoff (Dec 23): Recreate and activate real-time blocking rules in Microsoft Defender before December 23 to prevent silent fallback to audit mode.",
+        "Multi-Model Admin Controls: Assign third-party reasoning engines (such as Anthropic and xAI) selectively by security group with strict cost and compliance boundaries.",
+        "Copilot Harness & Task Agents: Delegate specialized background analysis to task agents while tracking Copilot Credit usage across test and production runs."
+      ],
+      "snippetType": "Model Context Protocol (MCP) App & Guardrail Spec",
+      "codeSnippet": "// MCP App Resource & Defender Guardrail Check (Issue #102)\n{\n  \"mcpAppServer\": \"copilot_enterprise_metrics_ui\",\n  \"uiCapabilities\": [\"interactiveTable\", \"approvalCard\"],\n  \"certificationStatus\": \"MicrosoftVerified\",\n  \"defenderPolicy\": {\n    \"legacyRuleMigrated\": true,\n    \"enforcementMode\": \"BlockOnHighRisk\",\n    \"cutoffDeadline\": \"2026-12-23\"\n  }\n}"
+    }
   }
 ];
