@@ -623,7 +623,7 @@ function initArchitectureFlows() {
             metric: { val: '100%', txt: 'Consistency maintained' }
         },
 
-        // Financial Lease Automation
+        // Structured Asset Financing
         'lease-input': {
             title: 'Excel Attachments',
             type: 'System Trigger',
