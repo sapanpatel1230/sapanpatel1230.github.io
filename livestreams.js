@@ -47,7 +47,6 @@
                         <div class="ls-spotlight-meta">
                             <span><i class="fa-regular fa-calendar"></i> ${escapeHtml(upcoming.date)}</span>
                             <span><i class="fa-regular fa-clock"></i> ${escapeHtml(upcoming.time)} • ${escapeHtml(upcoming.duration)}</span>
-                            <span><i class="fa-solid fa-users"></i> ${upcoming.attendees} Registered Attendees</span>
                         </div>
                         <ul class="ls-agenda-list">
                             ${upcoming.agenda.map(a => `<li><i class="fa-solid fa-check"></i> ${escapeHtml(a)}</li>`).join('')}
@@ -61,7 +60,6 @@
                         <div class="ls-spotlight-meta" style="margin-bottom: 1rem;">
                             <span><i class="fa-regular fa-calendar"></i> ${escapeHtml(upcoming.date)}</span>
                             <span><i class="fa-regular fa-clock"></i> ${escapeHtml(upcoming.time)}</span>
-                            <span><i class="fa-solid fa-users"></i> ${upcoming.attendees} Registered Attendees</span>
                         </div>
                         <div class="ls-meeting-btn-group">
                             <button type="button" class="btn btn-primary ls-join-btn ls-ics-btn" data-id="${escapeHtml(upcoming.id)}">
@@ -159,7 +157,7 @@
 
                     <div class="ls-card-meta">
                         <span><i class="fa-regular fa-clock"></i> ${escapeHtml(item.date)} • ${escapeHtml(item.time)} (${escapeHtml(item.duration)})</span>
-                        <span><i class="fa-solid fa-users"></i> ${item.attendees} attendees</span>
+                        ${!isUpcoming ? `<span><i class="fa-solid fa-users"></i> ${item.attendees} attendees</span>` : ''}
                     </div>
 
                     <div id="ls-agenda-${escapeHtml(item.id)}" class="ls-card-agenda-panel" style="display: none;">
