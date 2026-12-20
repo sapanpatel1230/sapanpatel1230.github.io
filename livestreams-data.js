@@ -1,6 +1,28 @@
 // Sapan Patel - Monthly Microsoft Copilot Studio Livestream Discussions (June 2025 - December 2026)
 window.COPILOT_LIVESTREAMS = [
   {
+    id: "live-2027-01",
+    number: 20,
+    monthYear: "January 2027",
+    year: 2027,
+    date: "Jan 23, 2027",
+    time: "10:00 AM – 11:00 AM EST (8:30 PM – 9:30 PM IST)",
+    duration: "1 Hour (60 mins)",
+    status: "upcoming",
+    title: "Agent Builder Migration & Federated Write/Delete Connectors in Copilot Studio",
+    topicFocus: "Microsoft Copilot Studio • 2027 Kickoff",
+    summary: "2027 kickoff livestream covering how to graduate Agent Builder prototypes into full Copilot Studio authoring, govern federated write/delete connectors, and enforce Defender AI guardrails.",
+    agenda: [
+      "Graduating Agent Builder agents into full Copilot Studio authoring",
+      "M365 Admin Center controls for federated write/delete connectors",
+      "Multi-model routing with Anthropic Claude & Defender guardrail verification"
+    ],
+    icsStart: "20270123T150000Z",
+    icsEnd: "20270123T160000Z",
+    attendees: 185,
+    highlights: "2027 Kickoff Session & Live Architecture Q&A"
+  },
+  {
     id: "live-2026-12",
     number: 19,
     monthYear: "December 2026",
@@ -8,7 +30,7 @@ window.COPILOT_LIVESTREAMS = [
     date: "Dec 19, 2026",
     time: "10:00 AM – 11:00 AM EST (8:30 PM – 9:30 PM IST)",
     duration: "1 Hour (60 mins)",
-    status: "upcoming",
+    status: "recorded",
     title: "2027 Roadmap: Autonomous Multi-Agent Swarms & Copilot Studio Next-Gen Architecture",
     topicFocus: "Microsoft Copilot Studio • Multi-Agent Swarms",
     summary: "Live interactive architecture roundtable on orchestrating multi-agent swarms, cross-system memory, and enterprise readiness for 2027 Copilot Studio releases.",
@@ -19,7 +41,7 @@ window.COPILOT_LIVESTREAMS = [
     ],
     icsStart: "20261219T150000Z",
     icsEnd: "20261219T160000Z",
-    attendees: 340,
+    attendees: 356,
     highlights: "Live Teams Town Hall & Open Architecture Q&A"
   },
   {

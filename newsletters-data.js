@@ -3841,5 +3841,51 @@ window.COPILOT_NEWSLETTERS = [
       "snippetType": "Model Context Protocol (MCP) App & Guardrail Spec",
       "codeSnippet": "// MCP App Resource & Defender Guardrail Check (Issue #102)\n{\n  \"mcpAppServer\": \"copilot_enterprise_metrics_ui\",\n  \"uiCapabilities\": [\"interactiveTable\", \"approvalCard\"],\n  \"certificationStatus\": \"MicrosoftVerified\",\n  \"defenderPolicy\": {\n    \"legacyRuleMigrated\": true,\n    \"enforcementMode\": \"BlockOnHighRisk\",\n    \"cutoffDeadline\": \"2026-12-23\"\n  }\n}"
     }
+  },
+  {
+    "id": "issue-103",
+    "issue": 103,
+    "dateFormatted": "Dec 20, 2026",
+    "year": 2026,
+    "month": "December",
+    "weekLabel": "Week 51, 2026",
+    "title": "Agent Builder to Copilot Studio Migration & Federated Write/Delete Connectors",
+    "category": "Agents & Workflows",
+    "summary": "Architectural breakdown of Microsoft's mid-December 2026 Copilot Studio updates: graduating lightweight Agent Builder agents into full Copilot Studio authoring, governing read/write/delete federated connectors, and native multi-model routing.",
+    "takeaway": "Starting simple in Agent Builder and graduating to full Copilot Studio authoring unlocks enterprise PowerFx, unstructured Dataverse parsing, and admin-governed write actions.",
+    "views": 1268,
+    "comments": [
+      {
+        "author": "Elena",
+        "role": "Enterprise Automation Architect",
+        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Elena",
+        "text": "Being able to graduate citizen-built Agent Builder prototypes straight into full Copilot Studio authoring saves weeks of rebuild time.",
+        "date": "Dec 20, 2026"
+      },
+      {
+        "author": "Arnav",
+        "role": "Lead Cloud Solutions Architect",
+        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Arnav",
+        "text": "The new M365 Admin Center controls for federated write/delete connectors are essential before enabling mutations in production.",
+        "date": "Dec 21, 2026"
+      }
+    ],
+    "featured": true,
+    "readTime": "5 min read",
+    "fullArticle": {
+      "overview": [
+        "In this edition of The Copilot Studio Dispatch (Issue #103), we cover Microsoft's mid-December 2026 Copilot Studio enhancements bridging citizen-built agents and enterprise architecture.",
+        "Makers can now open lightweight agents created in the simplified Agent Builder experience directly inside the full Microsoft Copilot Studio authoring canvas, unlocking custom workflows, advanced logic, and enterprise governance without rebuilding from scratch.",
+        "Alongside this, federated connectors now support create, modify, and delete operations in third-party systems under strict user consent and Microsoft 365 Admin Center governance controls."
+      ],
+      "keyPoints": [
+        "Agent Builder Graduation: Seamlessly promote lightweight M365 agents into full Copilot Studio authoring with zero loss of instructions or knowledge sources.",
+        "Federated Write/Delete Actions: Enable controlled create, update, and delete connector operations gated by delegated user permissions and IT admin toggles.",
+        "Deep Unstructured Dataverse Parsing: Improved semantic extraction across Dataverse notes columns and unstructured enterprise records.",
+        "Multi-Model Compliance: Route specialized reasoning steps to approved models including Anthropic Claude within regional governance boundaries."
+      ],
+      "snippetType": "Federated Connector Governance Policy",
+      "codeSnippet": "// Federated Connector Write/Delete Policy (Issue #103)\n{\n  \"connectorScope\": \"FederatedEnterpriseActions\",\n  \"allowedOperations\": [\"Read\", \"Create\", \"Update\"],\n  \"requireUserConsentPrompt\": true,\n  \"blockUnapprovedDelete\": true,\n  \"promotionPath\": \"AgentBuilder -> CopilotStudioFull\"\n}"
+    }
   }
 ];

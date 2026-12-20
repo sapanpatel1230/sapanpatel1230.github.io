@@ -124,6 +124,7 @@
     function applyFilter() {
         filtered = streams.filter(s => {
             if (currentFilter === 'upcoming') return s.status === 'upcoming';
+            if (currentFilter === '2027') return s.year === 2027;
             if (currentFilter === '2026') return s.year === 2026;
             if (currentFilter === '2025') return s.year === 2025;
             return true;
